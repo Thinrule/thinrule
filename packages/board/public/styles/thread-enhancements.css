@@ -1,0 +1,294 @@
+/* Etalon thread card refinements, linked changes, narrow 2-Up centering, and Accept guard dialog. */
+
+.thread-locate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--tr-ink-muted, var(--muted));
+  flex-shrink: 0;
+}
+
+.thread-locate-btn:hover {
+  background: var(--tr-active, var(--hover));
+  color: var(--tr-ink, var(--fg));
+}
+
+.thread-viewport-pill,
+.thread-context-tag {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--tr-row, var(--surface-2));
+  color: var(--tr-ink-muted, var(--muted));
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.chapter-count.is-all-approved {
+  color: var(--ok, #34d399);
+}
+
+.thread-linked-changes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block-start: 8px;
+  padding: 8px 11px 10px;
+  border-block-start: 1px solid var(--tr-seam, var(--border));
+}
+
+.thread-linked-changes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.thread-linked-changes-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.thread-linked-changes-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tr-ink-soft, var(--fg-soft));
+}
+
+.thread-linked-changes-count {
+  font-size: 10px;
+  font-weight: 650;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--tr-row, var(--surface));
+  color: var(--tr-ink-muted, var(--muted));
+}
+
+.thread-link-change-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 0;
+  background: var(--tr-row, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--tr-seam, var(--border));
+  color: var(--tr-ink-soft, var(--fg-soft));
+  font-size: 10.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.thread-link-change-add-btn:hover,
+.thread-link-change-add-btn.active {
+  background: var(--tr-active, var(--hover));
+  color: var(--tr-ink, var(--fg));
+}
+
+.thread-linked-changes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.thread-linked-change-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--tr-row, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--tr-seam, var(--border));
+}
+
+.thread-linked-change-main {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.thread-linked-change-main:hover .thread-linked-change-label {
+  color: var(--tr-ink, var(--fg));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.thread-linked-change-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-inline-size: 0;
+}
+
+.thread-linked-change-uid {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--tr-ctrl, var(--surface-2));
+  color: var(--tr-ink, var(--fg));
+}
+
+.thread-linked-change-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--tr-ink-soft, var(--fg-soft));
+}
+
+.thread-linked-change-comps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.thread-linked-change-comp {
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--tr-ctrl, var(--surface-2));
+  color: var(--tr-ink-muted, var(--muted));
+}
+
+.thread-linked-change-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.thread-linked-change-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 22px;
+  block-size: 22px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--tr-ink-muted, var(--muted));
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.thread-linked-change-icon-btn:hover {
+  background: var(--tr-active, var(--hover));
+  color: var(--tr-ink, var(--fg));
+}
+
+.thread-linked-changes-empty {
+  font-size: 11px;
+  color: var(--tr-ink-muted, var(--muted));
+}
+
+.thread-link-change-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--tr-row, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--tr-seam, var(--border));
+  max-block-size: 180px;
+  overflow-y: auto;
+}
+
+.thread-link-change-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--tr-ink-soft, var(--fg-soft));
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.thread-link-change-option:hover {
+  background: var(--tr-active, var(--hover));
+  color: var(--tr-ink, var(--fg));
+}
+
+.thread-link-change-option-title {
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.thread-link-change-option-screen {
+  flex-shrink: 0;
+  font-size: 9.5px;
+  color: var(--tr-ink-muted, var(--muted));
+}
+
+.compare-twoup-frame-wrap.is-narrow-viewport {
+  background: color-mix(in srgb, var(--bg, #111215) 65%, var(--paper, #1b1d22));
+}
+
+.compare-twoup-frame-wrap.is-narrow-viewport .compare-twoup-iframe {
+  box-shadow: 0 0 0 1px var(--tr-seam, var(--border)), 0 12px 32px rgba(0, 0, 0, 0.22);
+  border-radius: 6px;
+}
+
+dialog.tr-accept-guard-dialog {
+  max-inline-size: min(460px, calc(100vw - 32px));
+}
+
+dialog.tr-accept-guard-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.tr-accept-guard-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.tr-accept-guard-list {
+  margin: 0 0 14px;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--tr-ink, var(--fg));
+}
+
+.tr-accept-guard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}

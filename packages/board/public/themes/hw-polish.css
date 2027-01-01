@@ -1,0 +1,449 @@
+/* ============================================================================
+   THINRULE HARDWARE EDITIONS · SHARED POLISH & 3-ZONE MATERIAL SYSTEM
+   Lazy-loaded ONLY when a Hardware Edition is active (0 bytes on Thinrule base).
+   Synthesized with Codex Astra industrial design review:
+     - Zone 1 (Chassis): Full skin material on topbar, rail, left sidebar, dock
+     - Zone 2 (Desk):    Whisper-quiet (<= 6%) physical desk surface per edition
+     - Zone 3 (Reading): Zero speckles on drawer/comments, zero filters on iframe
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   01 · SHARED LIGHT & DARK PHYSICAL LIGHTING TOKENS
+   ---------------------------------------------------------------------------- */
+html[data-hw-skin$="-final"][data-chrome="light"] {
+  --hw-ink: #000000;
+  --hw-line: color-mix(in srgb, #000000 2.2%, transparent);
+  --hw-mark: color-mix(in srgb, #000000 4.2%, transparent);
+  --hw-glint: color-mix(in srgb, #ffffff 5.5%, transparent);
+  --hw-ring: color-mix(in srgb, #000000 15%, transparent);
+  --hw-contact: color-mix(in srgb, #000000 12%, transparent);
+  --hw-drop: color-mix(in srgb, #000000 9%, transparent);
+  --hw-lip: color-mix(in srgb, #ffffff 74%, transparent);
+}
+
+html[data-hw-skin$="-final"][data-chrome="dark"] {
+  --hw-ink: #ffffff;
+  --hw-line: color-mix(in srgb, #ffffff 2.4%, transparent);
+  --hw-mark: color-mix(in srgb, #ffffff 4.4%, transparent);
+  --hw-glint: color-mix(in srgb, #ffffff 3.2%, transparent);
+  --hw-ring: color-mix(in srgb, #ffffff 17%, transparent);
+  --hw-contact: color-mix(in srgb, #000000 44%, transparent);
+  --hw-drop: color-mix(in srgb, #000000 34%, transparent);
+  --hw-lip: color-mix(in srgb, #ffffff 12%, transparent);
+}
+
+/* ----------------------------------------------------------------------------
+   02 · ZONE 2 DESK APPLICATION & ZONE 3 IFRAME COLOR-FIDELITY GUARD
+   ---------------------------------------------------------------------------- */
+/* Continuous zero-seam desk across the ENTIRE app chassis (.app-shell, .inbox-layout,
+   .inbox-center) so floating islands (.topbar, .inbox-filmstrip, .route-bar,
+   .screen-story-bar, .inbox-drawer) float over ONE unbroken material with ZERO vertical
+   color steps at x=240 / x=1012 and ZERO square ghost borders colliding at corners. */
+html[data-hw-skin$="-final"][data-chrome] :is(.app-shell, .workspace-shell, .inbox-layout, .inbox-center):not(:has(.is-twoup)):not(:has(.compare-stage-overlay)),
+html[data-hw-skin$="-final"][data-chrome] #map-viewport:not(.is-sb-library) {
+  background: var(--hw-desk);
+  background-color: var(--canvas);
+}
+
+html[data-hw-skin$="-final"][data-chrome] .inbox-center:not(:has(.is-twoup)):not(:has(.compare-stage-overlay)),
+html[data-hw-skin$="-final"][data-chrome] #stage-scroll:not(.is-twoup):not(:has(.compare-stage-overlay)) {
+  background: transparent;
+  background-image: none;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  margin: 0;
+}
+
+/* Ensure no floating hardware panel ever leaks a flush 1px border outside its radius */
+html[data-hw-skin$="-final"][data-chrome] .route-bar {
+  flex: 0 0 auto;
+  flex-basis: auto;
+  block-size: auto;
+  min-block-size: 44px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 901px) {
+  html[data-hw-skin$="-final"][data-chrome] :is(.route-bar, .comment-mode-banner, .screen-story-bar) {
+    border: 0;
+  }
+
+  html[data-hw-skin$="-final"][data-chrome] .screen-story-bar {
+    margin: 8px;
+  }
+
+  /* Floating rounded utility rail matching topbar, sidebars & drawer across all 10 themes */
+  html[data-hw-skin$="-final"][data-chrome] #utility-rail.utility-rail {
+    margin: 8px 8px 8px 0;
+    block-size: calc(100dvh - 16px);
+    border-radius: 15px;
+    border: 0;
+    box-shadow: var(--tr-panel-shadow);
+  }
+
+  html[data-hw-skin="architect-final"][data-chrome] #utility-rail.utility-rail {
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  html[data-hw-skin="glass-final"][data-chrome] #utility-rail.utility-rail {
+    border-radius: 14px;
+    box-shadow: var(--tr-panel-shadow);
+  }
+
+  /* Unified 22px optical baseline across Left (Screens/Storybook), Middle (Route bar), Right (Drawer tabs) */
+  html[data-hw-skin$="-final"][data-chrome] .inbox-filmstrip .film-head {
+    padding-block-start: 6px;
+  }
+
+  html[data-hw-skin$="-final"][data-chrome] .inbox-drawer .drawer-tabs {
+    padding-block-start: 6px;
+  }
+
+  html[data-hw-skin$="-final"][data-chrome] :is(.chapter-rail, .inbox-filmstrip) .sidebar-world-switch,
+  html[data-hw-skin$="-final"][data-chrome] .inbox-drawer .drawer-tabs-bar {
+    min-block-size: 32px;
+    block-size: 32px;
+    flex-basis: 32px;
+  }
+}
+
+html[data-hw-skin$="-final"][data-chrome] #map-viewport:not(.is-sb-library) {
+  background-attachment: local;
+  box-shadow: none;
+}
+
+/* 3-layer physical bezel around live product screen (external shadow ONLY, zero overlay) */
+html[data-hw-skin$="-final"][data-chrome] #live-frame-box:not(.is-comparing) {
+  box-shadow:
+    var(--hw-bezel),
+    0 2px 3px var(--hw-contact),
+    var(--hw-lift) var(--hw-drop);
+}
+
+/* Strict Zone 3 color fidelity: zero filters or tinting on product iframes */
+html[data-hw-skin$="-final"] :is(.live-iframe, .compare-before-iframe, .compare-twoup-iframe) {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+/* ----------------------------------------------------------------------------
+   03 · EIGHT DISTINCT ZONE 2 DESK MATERIALS (<= 6% local contrast)
+   ---------------------------------------------------------------------------- */
+
+/* 01 · BDSR Ceramic: Honed mineral terrazzo polymer (attenuated irregular flecks) */
+html[data-hw-skin="bdsr-final"] {
+  --hw-wash: color-mix(in srgb, var(--canvas) 88%, transparent);
+  --hw-desk:
+    linear-gradient(var(--hw-wash), var(--hw-wash)),
+    var(--bdsr-terrazzo) 0 0 / 180px 180px repeat;
+  --hw-bezel:
+    0 0 0 1px var(--hw-ring),
+    0 1px 0 1px var(--hw-lip);
+  --hw-lift: 0 10px 24px -6px;
+}
+
+/* 02 · Stealth Console: Quietest powder-coated matte grain + subtle top rim light */
+html[data-hw-skin="stealth-final"] {
+  --hw-desk:
+    linear-gradient(165deg, var(--hw-line), transparent 58%),
+    radial-gradient(circle, var(--hw-line) 0.55px, transparent 0.85px) 0 0 / 5px 7px,
+    radial-gradient(circle, var(--hw-line) 0.45px, transparent 0.75px) 2px 3px / 11px 9px;
+  --hw-bezel:
+    0 0 0 1px var(--hw-ring),
+    0 -1px 0 1px var(--hw-lip);
+  --hw-lift: 0 8px 18px -5px;
+}
+
+/* 03 · Matrix OLED: Precision 16px micro-perforated ceramic desk */
+html[data-hw-skin="matrix-final"] {
+  --hw-desk:
+    radial-gradient(circle, var(--hw-mark) 0.8px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(180deg, var(--hw-line), transparent 42%);
+  --hw-bezel:
+    0 0 0 1px var(--hw-ring),
+    0 2px 0 1px var(--hw-lip);
+  --hw-lift: 0 9px 20px -6px;
+}
+
+/* 04 · Studio Aluminum: Bead-blasted aluminum grain + wide top-left light table */
+html[data-hw-skin="aluminum-final"] {
+  --hw-desk:
+    var(--al-grain) 0 0 / 128px 128px repeat,
+    radial-gradient(ellipse 95% 85% at 32% 0%, var(--hw-line), transparent 78%);
+  --hw-bezel:
+    0 0 0 1px var(--hw-ring),
+    -1px -1px 0 1px var(--hw-lip);
+  --hw-lift: 1px 10px 22px -6px;
+}
+
+/* Neutral Compare Guard for Aluminum (both sides get identical neutral illumination) */
+html[data-hw-skin="aluminum-final"] .inbox-center:has(
+  .seg-compare-layout,
+  .variant-split-btn.active,
+  .compare-variant-center-bar,
+  .compare-twoup-grid,
+  .compare-stage-overlay
+) #stage-scroll {
+  background: var(--al-neutral, var(--canvas));
+}
+
+/* 05 · Architect Paper: Swiss 30/120px drafting desk (Vellum Light / Cyanotype Dark) */
+html[data-hw-skin="architect-final"] {
+  --hw-grid: color-mix(in srgb, var(--hw-ink) 1.6%, transparent);
+  --hw-desk:
+    linear-gradient(90deg, var(--hw-grid) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(var(--hw-grid) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, var(--hw-grid) 1px, transparent 1px) 0 0 / 30px 30px,
+    linear-gradient(var(--hw-grid) 1px, transparent 1px) 0 0 / 30px 30px;
+  --hw-bezel: 0 0 0 1px var(--hw-ring);
+  --hw-lift: 0 4px 10px -3px;
+}
+
+/* 06 · Machined Titanium: 132deg directional chamfer sheen + fine 4px linear grain */
+html[data-hw-skin="r1-titanium-final"] {
+  --hw-desk:
+    linear-gradient(132deg, var(--hw-mark), transparent 48%, var(--hw-line)),
+    repeating-linear-gradient(90deg, var(--hw-line) 0 1px, transparent 1px 4px);
+  --hw-bezel:
+    0 0 0 1px var(--hw-ring),
+    -1px -1px 0 1px var(--hw-lip),
+    1px 1px 0 1px var(--hw-contact);
+  --hw-lift: 3px 8px 16px -5px;
+}
+
+/* 07 · Nomad Deck: Zero dot grid - sculpted recessed anodized deck depth */
+html[data-hw-skin="r1-nomad-final"] {
+  --hw-desk:
+    radial-gradient(ellipse 76% 74% at 50% 46%, transparent 48%, var(--hw-mark) 100%),
+    linear-gradient(180deg, var(--hw-line), transparent 12%);
+  --hw-bezel:
+    0 0 0 1px var(--hw-ring),
+    0 0 0 3px var(--hw-line),
+    0 2px 0 2px var(--hw-lip);
+  --hw-lift: 0 12px 26px -7px;
+}
+
+/* 08 · Micro-Precision: Optical calibration table (24px dots + 96px major axes) */
+html[data-hw-skin="r1-precision-final"] {
+  --hw-desk:
+    radial-gradient(circle, var(--hw-mark) 0.75px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--hw-line) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(var(--hw-line) 1px, transparent 1px) 0 0 / 96px 96px;
+  --hw-bezel:
+    0 0 0 1px var(--hw-ring),
+    0 0 0 3px var(--hw-line);
+  --hw-lift: 0 6px 14px -4px;
+}
+
+/* Calm 32px coordinate grid on Map Viewport for textured editions (avoids noise behind 20+ thumbs) */
+html:is(
+  [data-hw-skin="bdsr-final"],
+  [data-hw-skin="stealth-final"],
+  [data-hw-skin="aluminum-final"],
+  [data-hw-skin="r1-titanium-final"],
+  [data-hw-skin="r1-nomad-final"]
+)[data-chrome] #map-viewport:not(.is-sb-library) {
+  background:
+    radial-gradient(circle, var(--hw-mark) 0.8px, transparent 1px) 0 0 / 32px 32px,
+    var(--canvas);
+  background-attachment: local;
+}
+
+/* ----------------------------------------------------------------------------
+   04 · LIVE OLED THINRULE SCORE PLATE & UNIFORM DOCK/TOPBAR GEOMETRY
+   ---------------------------------------------------------------------------- */
+html[data-hw-skin$="-final"][data-chrome] #topbar .tb-right .tr-sb-gauge,
+html[data-hw-skin$="-final"][data-chrome] #topbar .tb-right .tb-score-pill,
+html[data-hw-skin$="-final"][data-chrome] #topbar .tb-right .tb-checks-pill,
+html[data-hw-skin$="-final"][data-chrome] #topbar .tb-right .vp-connect-btn,
+html[data-hw-skin$="-final"][data-chrome] #topbar .tb-right .btn-batch {
+  block-size: 34px;
+  min-block-size: 34px;
+  box-sizing: border-box;
+}
+
+html[data-hw-skin$="-final"][data-chrome] #topbar .tb-right .tr-sb-gauge {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+html[data-hw-skin$="-final"][data-chrome] #topbar .tb-right .tr-sb-gauge.active {
+  outline: 1.5px solid color-mix(in srgb, var(--ok, #34d399) 55%, transparent);
+  outline-offset: 1px;
+}
+
+/* Uniform 30px control rhythm inside single-row canvas dock */
+html[data-hw-skin$="-final"][data-chrome] .canvas-dock :is(.seg-btn, .btn-icon, .dock-vp-btn, .dock-cc-btn) {
+  block-size: 30px;
+  min-block-size: 30px;
+  box-sizing: border-box;
+}
+
+html[data-hw-skin$="-final"][data-chrome] .canvas-dock .seg:has(.dock-zoom-step) {
+  block-size: 30px;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+html[data-hw-skin$="-final"][data-chrome] .canvas-dock .seg:has(.dock-zoom-step) > .seg-btn {
+  block-size: 28px;
+  min-block-size: 28px;
+}
+
+/* Keep topbar-driven score popover snapped to the exact 8px panel grid */
+.rail-popover-anchor.is-topbar-driven {
+  display: contents;
+}
+
+html[data-hw-skin$="-final"][data-chrome] .rail-popover-anchor.is-topbar-driven :is(.score-popover, .checks-popover) {
+  position: fixed;
+  inset-block-start: 64px;
+  inset-inline-end: 60px;
+}
+
+@media (max-width: 900px) {
+  html[data-hw-skin$="-final"][data-chrome] .rail-popover-anchor.is-topbar-driven .checks-popover {
+    inset-block-start: 56px;
+    inset-inline-end: 10px;
+    inset-inline-start: 10px;
+    inline-size: auto;
+    max-inline-size: calc(100vw - 20px);
+    max-block-size: calc(100dvh - 68px);
+  }
+}
+
+/* 05 · HARMONIZED HARDWARE POPOVERS (Score, Checks, Brain, Changes, Theme, Language)
+   Exclude glass-final so Thinrule Glass keeps its refractive translucent backdrop-filter */
+html[data-hw-skin$="-final"]:not([data-hw-skin="glass-final"])[data-chrome] .board-popover:is(
+  .score-popover,
+  .checks-popover,
+  .brain-popover,
+  .changes-popover,
+  .board-popover-release,
+  .tr-inline-text-bar,
+  .theme-popover,
+  .lang-popover
+) {
+  background: var(--tr-shell, var(--surface-elevated));
+  color: var(--tr-ink, var(--fg));
+  border: 0;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 var(--hw-lip),
+    0 0 0 1px var(--tr-seam, var(--border)),
+    0 3px 6px var(--hw-contact),
+    0 16px 32px -8px var(--hw-drop);
+  backdrop-filter: none;
+}
+
+html[data-hw-skin="architect-final"][data-chrome] .board-popover:is(
+  .score-popover,
+  .checks-popover,
+  .brain-popover,
+  .board-popover-release,
+  .tr-inline-text-bar,
+  .theme-popover,
+  .lang-popover
+) {
+  border-radius: 6px;
+}
+
+/* Recessed smoked OLED readout block inside Score popover on Hardware Editions */
+html[data-hw-skin$="-final"][data-chrome] .score-popover .score-hero-card {
+  background:
+    linear-gradient(122deg, rgba(255, 255, 255, 0.11), transparent 39%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.055) 0.5px, transparent 0.8px) 1px 1px / 4px 4px,
+    linear-gradient(180deg, #13161e 0%, #090b10 68%, #06070b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.88),
+    0 1px 0 var(--hw-lip);
+  color: #f4f6f9;
+}
+
+html[data-hw-skin$="-final"][data-chrome] .score-popover .score-pop-kicker,
+html[data-hw-skin$="-final"][data-chrome] .score-popover .score-readout-denom,
+html[data-hw-skin$="-final"][data-chrome] .score-popover .score-hero-diagnosis {
+  color: rgba(226, 232, 240, 0.72);
+}
+
+html[data-hw-skin$="-final"][data-chrome] .score-popover .score-readout-num {
+  color: #ffffff;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+html[data-hw-skin$="-final"][data-chrome] .score-popover .score-precision-track {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Crisp recessed tiles & pockets inside Brain, Theme, Language popovers */
+html[data-hw-skin$="-final"][data-chrome] :is(.theme-mode-seg, .score-tile, .score-pop-screen, .brain-rec-card) {
+  border-color: var(--tr-seam, var(--border));
+  box-shadow: inset 0 1px 1px color-mix(in srgb, var(--hw-contact) 32%, transparent);
+}
+
+html[data-hw-skin$="-final"][data-chrome] .theme-mode-btn.active,
+html[data-hw-skin$="-final"][data-chrome] .theme-skin-item.active,
+html[data-hw-skin$="-final"][data-chrome] .lang-item.active {
+  box-shadow:
+    inset 0 1px 0 var(--hw-lip),
+    0 0 0 1px var(--border-strong, var(--tr-seam));
+}
+
+/* Tactile material mini-swatches inside Theme Picker */
+.theme-skin-item[data-set-hw-skin="bdsr-final"] .theme-skin-swatch {
+  background-image: radial-gradient(circle, rgba(38, 37, 35, 0.45) 0.7px, transparent 0.9px);
+  background-size: 5px 5px;
+}
+
+.theme-skin-item[data-set-hw-skin="architect-final"] .theme-skin-swatch {
+  background-image:
+    linear-gradient(90deg, rgba(128, 150, 180, 0.28) 1px, transparent 1px),
+    linear-gradient(rgba(128, 150, 180, 0.28) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.theme-skin-item[data-set-hw-skin="r1-titanium-final"] .theme-skin-swatch {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 55%, rgba(0, 0, 0, 0.22));
+}
+
+/* Glass skin keeps translucent refractive map & chrome; zero opaque dot-grid override */
+html[data-hw-skin="glass-final"][data-chrome] #map-viewport:not(.is-sb-library) {
+  background: var(--hw-desk);
+  background-attachment: local;
+  box-shadow: none;
+}
+
+/* Continuous outer border around the ENTIRE expanded category (header + rows)
+   so opaque header/active/hover fills never paint over an inset box-shadow border. */
+html[data-hw-skin$="-final"][data-chrome] :is(.chapter-rail, .inbox-filmstrip) .chapter-group.is-expanded {
+  border: 1px solid var(--border, var(--tr-seam));
+  box-shadow: none;
+  overflow: clip;
+}
+
+html[data-hw-skin="bdsr-final"][data-chrome] :is(.chapter-rail, .inbox-filmstrip) .chapter-group.is-expanded {
+  border-color: var(--bdsr-pocket-border, var(--border));
+  box-shadow: var(--bdsr-pocket-inset);
+}
+
+html[data-hw-skin="r1-precision-final"][data-chrome] :is(.chapter-rail, .inbox-filmstrip) .chapter-group.is-expanded {
+  border-color: var(--c-hairline, var(--border));
+}
+
+html[data-hw-skin="architect-final"][data-chrome] :is(.chapter-rail, .inbox-filmstrip) .chapter-group.is-expanded {
+  border-color: var(--border);
+  border-radius: 6px;
+}
+
+html[data-hw-skin$="-final"][data-chrome] .inbox-drawer :is(.comment-card, .thread-card, .all-comment-card) {
+  background-clip: padding-box;
+}
+
+@media (min-resolution: 2dppx) {
+  html[data-hw-skin$="-final"][data-chrome] :is(.chapter-rail, .inbox-filmstrip) .chapter-group.is-expanded {
+    border-width: 0.5px;
+  }
+}
+

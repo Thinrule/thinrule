@@ -1,0 +1,395 @@
+{
+  "schema": "thinrule-seed-catalog.v1",
+  "catalogMode": "live",
+  "chapters": [
+    {
+      "id": "ch-core",
+      "number": 1,
+      "title": "Core Workspace",
+      "subtitle": "Primary customer-facing screens: telemetry overview, billing A/B variants, and onboarding",
+      "version": "V1",
+      "project": "Relay Cloud"
+    },
+    {
+      "id": "ch-dev",
+      "number": 2,
+      "title": "Settings & Developers",
+      "subtitle": "API key management, SAML 2.0 team directory, and webhook delivery traces",
+      "version": "V1",
+      "project": "Relay Cloud"
+    }
+  ],
+  "subchapters": [
+    {
+      "id": "sub-core-app",
+      "chapterId": "ch-core",
+      "title": "Product Core",
+      "subtitle": "Overview, Billing A/B, and First-Run Onboarding"
+    },
+    {
+      "id": "sub-settings-dev",
+      "chapterId": "ch-dev",
+      "title": "Security & Integrations",
+      "subtitle": "API Keys, Team Access, and Webhooks"
+    }
+  ],
+  "screens": [
+    {
+      "id": "demo-overview",
+      "chapterId": "ch-core",
+      "subchapterId": "sub-core-app",
+      "title": "Overview",
+      "route": "/overview",
+      "version": "V1",
+      "onStand": true,
+      "sliceId": "CORE-TELEMETRY",
+      "kind": "detail",
+      "summary": "Production ingress metrics, global uptime SLA, 24h throughput chart, and live regional deploy status.",
+      "featureSpecId": "spec-overview",
+      "liveAppUrl": "./demo-app/#/overview",
+      "shotUrl": "./demo-shots/demo-overview.png",
+      "defaultStageMode": "live",
+      "lifecycleStatus": "as_is",
+      "presets": [
+        { "id": "populated", "label": "Filled", "demo": "populated", "url": "./demo-app/#/overview" },
+        { "id": "empty", "label": "Empty", "demo": "empty", "url": "./demo-app/?state=empty#/overview" },
+        { "id": "loading", "label": "Loading", "demo": "loading", "url": "./demo-app/?state=loading#/overview" },
+        { "id": "dark", "label": "Dark mode", "demo": "dark", "url": "./demo-app/?theme=dark#/overview" }
+      ],
+      "routeLinks": [
+        { "targetScreenId": "demo-billing-a", "label": "Billing & Usage" },
+        { "targetScreenId": "demo-webhooks", "label": "Webhooks" }
+      ],
+      "dependencies": {
+        "sliceId": "CORE-TELEMETRY",
+        "filesOwned": ["demo/demo.js", "demo/demo.css"]
+      }
+    },
+    {
+      "id": "demo-billing-a",
+      "chapterId": "ch-core",
+      "subchapterId": "sub-core-app",
+      "title": "Billing & Usage · Variant A",
+      "route": "/billing?variant=a",
+      "version": "V1",
+      "onStand": true,
+      "sliceId": "CORE-BILLING",
+      "kind": "detail",
+      "summary": "Compact metered plan strip keeping Scale plan bar, 3 usage gauges, and recent invoices visible above the fold.",
+      "featureSpecId": "spec-billing",
+      "liveAppUrl": "./demo-app/#/billing?variant=a",
+      "shotUrl": "./demo-shots/demo-billing-a.png",
+      "defaultStageMode": "live",
+      "lifecycleStatus": "ready_for_dev",
+      "presets": [
+        { "id": "populated", "label": "Filled", "demo": "populated", "url": "./demo-app/#/billing?variant=a" },
+        { "id": "empty", "label": "Empty", "demo": "empty", "url": "./demo-app/?state=empty#/billing?variant=a" },
+        { "id": "loading", "label": "Loading", "demo": "loading", "url": "./demo-app/?state=loading#/billing?variant=a" },
+        { "id": "dark", "label": "Dark mode", "demo": "dark", "url": "./demo-app/?theme=dark#/billing?variant=a" }
+      ],
+      "variantGroup": {
+        "id": "vg-billing-layout",
+        "title": "Billing & Usage",
+        "userStory": "Finance leads and engineers scan current spend, metered quota, and upgrade paths without scrolling.",
+        "whatWeCompare": "Comparing Variant A (Compact Metered Strip keeping invoices above the fold) vs Variant B (Spacious 3-Tier Enterprise Cards with Monthly/Annual toggle).",
+        "variants": [
+          {
+            "key": "A",
+            "label": "Compact Metered Strip",
+            "screenId": "demo-billing-a",
+            "diff": "Keeps Scale plan bar, 3 metered gauges, and invoice table visible above the fold.",
+            "recommended": true
+          },
+          {
+            "key": "B",
+            "label": "Spacious Enterprise Cards",
+            "screenId": "demo-billing-b",
+            "diff": "Highlights 3-tier plan comparison cards with Monthly/Annual switcher for Enterprise upgrades.",
+            "recommended": false
+          }
+        ]
+      },
+      "routeLinks": [
+        { "targetScreenId": "demo-overview", "label": "Overview" }
+      ],
+      "dependencies": {
+        "sliceId": "CORE-BILLING",
+        "filesOwned": ["demo/demo.js", "demo/demo.css"]
+      }
+    },
+    {
+      "id": "demo-billing-b",
+      "chapterId": "ch-core",
+      "subchapterId": "sub-core-app",
+      "title": "Billing & Usage · Variant B",
+      "route": "/billing?variant=b",
+      "version": "V1",
+      "onStand": true,
+      "sliceId": "CORE-BILLING",
+      "kind": "detail",
+      "summary": "Spacious 3-tier Enterprise plan comparison cards with interactive Monthly/Annual toggle and cycle spend footer.",
+      "featureSpecId": "spec-billing",
+      "liveAppUrl": "./demo-app/#/billing?variant=b",
+      "shotUrl": "./demo-shots/demo-billing-b.png",
+      "defaultStageMode": "live",
+      "lifecycleStatus": "ready_for_dev",
+      "presets": [
+        { "id": "populated", "label": "Filled", "demo": "populated", "url": "./demo-app/#/billing?variant=b" },
+        { "id": "empty", "label": "Empty", "demo": "empty", "url": "./demo-app/?state=empty#/billing?variant=b" },
+        { "id": "loading", "label": "Loading", "demo": "loading", "url": "./demo-app/?state=loading#/billing?variant=b" },
+        { "id": "dark", "label": "Dark mode", "demo": "dark", "url": "./demo-app/?theme=dark#/billing?variant=b" }
+      ],
+      "variantGroup": {
+        "id": "vg-billing-layout",
+        "title": "Billing & Usage",
+        "userStory": "Finance leads and engineers scan current spend, metered quota, and upgrade paths without scrolling.",
+        "whatWeCompare": "Comparing Variant A (Compact Metered Strip keeping invoices above the fold) vs Variant B (Spacious 3-Tier Enterprise Cards with Monthly/Annual toggle).",
+        "variants": [
+          {
+            "key": "A",
+            "label": "Compact Metered Strip",
+            "screenId": "demo-billing-a",
+            "diff": "Keeps Scale plan bar, 3 metered gauges, and invoice table visible above the fold.",
+            "recommended": true
+          },
+          {
+            "key": "B",
+            "label": "Spacious Enterprise Cards",
+            "screenId": "demo-billing-b",
+            "diff": "Highlights 3-tier plan comparison cards with Monthly/Annual switcher for Enterprise upgrades.",
+            "recommended": false
+          }
+        ]
+      },
+      "routeLinks": [
+        { "targetScreenId": "demo-overview", "label": "Overview" }
+      ],
+      "dependencies": {
+        "sliceId": "CORE-BILLING",
+        "filesOwned": ["demo/demo.js", "demo/demo.css"]
+      }
+    },
+    {
+      "id": "demo-onboarding",
+      "chapterId": "ch-core",
+      "subchapterId": "sub-core-app",
+      "title": "Onboarding",
+      "route": "/onboarding",
+      "version": "V1",
+      "onStand": true,
+      "sliceId": "CORE-ONBOARDING",
+      "kind": "detail",
+      "summary": "3-step developer setup checklist with interactive cURL, Node, Python, and Go snippets plus live ping verification.",
+      "featureSpecId": "spec-onboarding",
+      "liveAppUrl": "./demo-app/#/onboarding",
+      "shotUrl": "./demo-shots/demo-onboarding.png",
+      "defaultStageMode": "live",
+      "lifecycleStatus": "as_is",
+      "presets": [
+        { "id": "populated", "label": "Filled", "demo": "populated", "url": "./demo-app/#/onboarding" },
+        { "id": "empty", "label": "Empty", "demo": "empty", "url": "./demo-app/?state=empty#/onboarding" },
+        { "id": "loading", "label": "Loading", "demo": "loading", "url": "./demo-app/?state=loading#/onboarding" },
+        { "id": "dark", "label": "Dark mode", "demo": "dark", "url": "./demo-app/?theme=dark#/onboarding" }
+      ],
+      "routeLinks": [
+        { "targetScreenId": "demo-overview", "label": "Overview" },
+        { "targetScreenId": "demo-api-keys", "label": "API Keys" }
+      ],
+      "dependencies": {
+        "sliceId": "CORE-ONBOARDING",
+        "filesOwned": ["demo/demo.js", "demo/demo.css"]
+      }
+    },
+    {
+      "id": "demo-api-keys",
+      "chapterId": "ch-dev",
+      "subchapterId": "sub-settings-dev",
+      "title": "API Keys",
+      "route": "/settings/api-keys",
+      "version": "V1",
+      "onStand": true,
+      "sliceId": "SEC-KEYS",
+      "kind": "detail",
+      "summary": "Scoped production and staging API credentials, expiration countdowns, and webhook HMAC signing secret.",
+      "featureSpecId": "spec-api-keys",
+      "liveAppUrl": "./demo-app/#/settings/api-keys",
+      "shotUrl": "./demo-shots/demo-api-keys.png",
+      "defaultStageMode": "live",
+      "lifecycleStatus": "in_edits",
+      "presets": [
+        { "id": "populated", "label": "Filled", "demo": "populated", "url": "./demo-app/#/settings/api-keys" },
+        { "id": "empty", "label": "Empty", "demo": "empty", "url": "./demo-app/?state=empty#/settings/api-keys" },
+        { "id": "loading", "label": "Loading", "demo": "loading", "url": "./demo-app/?state=loading#/settings/api-keys" },
+        { "id": "dark", "label": "Dark mode", "demo": "dark", "url": "./demo-app/?theme=dark#/settings/api-keys" }
+      ],
+      "routeLinks": [
+        { "targetScreenId": "demo-team", "label": "Team Access" },
+        { "targetScreenId": "demo-webhooks", "label": "Webhooks" }
+      ],
+      "dependencies": {
+        "sliceId": "SEC-KEYS",
+        "filesOwned": ["demo/demo.js", "demo/demo.css"]
+      }
+    },
+    {
+      "id": "demo-team",
+      "chapterId": "ch-dev",
+      "subchapterId": "sub-settings-dev",
+      "title": "Team Access",
+      "route": "/settings/team",
+      "version": "V1",
+      "onStand": true,
+      "sliceId": "SEC-TEAM",
+      "kind": "detail",
+      "summary": "Role-based access control directory with verified SAML 2.0 SSO badge and workspace seat utilization.",
+      "featureSpecId": "spec-team",
+      "liveAppUrl": "./demo-app/#/settings/team",
+      "shotUrl": "./demo-shots/demo-team.png",
+      "defaultStageMode": "live",
+      "lifecycleStatus": "in_prod",
+      "presets": [
+        { "id": "populated", "label": "Filled", "demo": "populated", "url": "./demo-app/#/settings/team" },
+        { "id": "empty", "label": "Empty", "demo": "empty", "url": "./demo-app/?state=empty#/settings/team" },
+        { "id": "loading", "label": "Loading", "demo": "loading", "url": "./demo-app/?state=loading#/settings/team" },
+        { "id": "dark", "label": "Dark mode", "demo": "dark", "url": "./demo-app/?theme=dark#/settings/team" }
+      ],
+      "routeLinks": [
+        { "targetScreenId": "demo-api-keys", "label": "API Keys" }
+      ],
+      "dependencies": {
+        "sliceId": "SEC-TEAM",
+        "filesOwned": ["demo/demo.js", "demo/demo.css"]
+      }
+    },
+    {
+      "id": "demo-webhooks",
+      "chapterId": "ch-dev",
+      "subchapterId": "sub-settings-dev",
+      "title": "Webhooks",
+      "route": "/developers/webhooks",
+      "version": "V1",
+      "onStand": true,
+      "sliceId": "DEV-WEBHOOKS",
+      "kind": "detail",
+      "summary": "Real-time event delivery sparklines, inline HTTP 502 error trace, and one-click failed delivery replay.",
+      "featureSpecId": "spec-webhooks",
+      "liveAppUrl": "./demo-app/#/developers/webhooks",
+      "shotUrl": "./demo-shots/demo-webhooks.png",
+      "defaultStageMode": "live",
+      "lifecycleStatus": "as_is",
+      "presets": [
+        { "id": "populated", "label": "Filled", "demo": "populated", "url": "./demo-app/#/developers/webhooks" },
+        { "id": "empty", "label": "Empty", "demo": "empty", "url": "./demo-app/?state=empty#/developers/webhooks" },
+        { "id": "loading", "label": "Loading", "demo": "loading", "url": "./demo-app/?state=loading#/developers/webhooks" },
+        { "id": "dark", "label": "Dark mode", "demo": "dark", "url": "./demo-app/?theme=dark#/developers/webhooks" }
+      ],
+      "routeLinks": [
+        { "targetScreenId": "demo-api-keys", "label": "API Keys" },
+        { "targetScreenId": "demo-overview", "label": "Overview" }
+      ],
+      "dependencies": {
+        "sliceId": "DEV-WEBHOOKS",
+        "filesOwned": ["demo/demo.js", "demo/demo.css"]
+      }
+    }
+  ],
+  "archivedScreens": [],
+  "featureSpecs": {
+    "spec-billing": {
+      "id": "spec-billing",
+      "title": "Billing & Usage Experience",
+      "goal": "Give finance and engineering a fast, trustworthy view of plan spend, metered quota, and upgrade paths.",
+      "decisions": [
+        {
+          "title": "Plan hierarchy exploration (A vs B)",
+          "chosen": "Live A/B split compare between Compact Metered Strip (A) and 3-Tier Enterprise Cards (B)",
+          "why": "Both variants run on the exact same Stripe billing fields with zero backend changes."
+        }
+      ]
+    },
+    "spec-api-keys": {
+      "id": "spec-api-keys",
+      "title": "API Key Hygiene",
+      "goal": "Make key rotation effortless while protecting against accidental production key revocation."
+    }
+  },
+  "sliceDependencies": {},
+  "initialComments": [
+    {
+      "id": "cmt-demo-billing-ab",
+      "seq": 1,
+      "uid": "TR-1",
+      "number": 1,
+      "screenId": "demo-billing-a",
+      "presetId": "populated",
+      "pinX": 11.4,
+      "pinY": 9.1,
+      "pinW": 77.2,
+      "pinH": 9.9,
+      "nativeY": 82,
+      "nativeH": 89,
+      "componentKey": "demo-billing-a:header-bar",
+      "author": "Alex",
+      "role": "owner",
+      "status": "ready_for_review",
+      "text": "Build 2 live A/B header variants for Billing so both finance and engineering can scan spend and metered quota quickly.",
+      "createdAt": "2026-12-14T18:10:00.000Z",
+      "updatedAt": "2026-12-14T18:24:00.000Z",
+      "replies": [
+        {
+          "id": "rpl-demo-billing-1",
+          "author": "Claude Code",
+          "role": "team",
+          "text": "Built both live Billing layouts using your existing metered usage data:\n- Variant A keeps the Scale plan bar, 3 quota gauges, and recent invoices visible above the fold.\n- Variant B highlights 3-tier Starter / Scale / Enterprise cards with an interactive Monthly / Annual toggle.\n\nOpen live split compare: /?screen=demo-billing-a&mode=compare",
+          "engineeringNotes": "Implemented #/billing?variant=a and #/billing?variant=b in demo/demo.js with zero backend payload changes.",
+          "nextAction": "Compare Variant A and Variant B in live Split Compare and pick the layout to ship.",
+          "options": [
+            {
+              "id": "opt_a",
+              "label": "Variant A: Compact Metered Strip",
+              "shortLabel": "Variant A",
+              "description": "Keeps Scale plan summary, metered gauges, and invoice table above the fold.",
+              "recommended": true
+            },
+            {
+              "id": "opt_b",
+              "label": "Variant B: Spacious Enterprise Cards",
+              "shortLabel": "Variant B",
+              "description": "Foregrounds 3-tier plan comparison cards with Monthly / Annual toggle.",
+              "recommended": false
+            }
+          ],
+          "createdAt": "2026-12-14T18:24:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "cmt-demo-apikeys-revoke",
+      "seq": 2,
+      "uid": "TR-2",
+      "number": 1,
+      "screenId": "demo-api-keys",
+      "presetId": "populated",
+      "pinX": 83.5,
+      "pinY": 36,
+      "pinW": 0,
+      "pinH": 0,
+      "componentKey": "demo-api-keys:revoke-action",
+      "author": "Alex",
+      "role": "owner",
+      "status": "open",
+      "text": "Add a confirmation step before Revoke executes so engineers never revoke a production ingest key by mistake.",
+      "createdAt": "2026-12-14T18:40:00.000Z",
+      "updatedAt": "2026-12-14T18:40:00.000Z",
+      "replies": []
+    }
+  ],
+  "initialVerdicts": {
+    "demo-team": {
+      "verdict": "ok",
+      "author": "Owner",
+      "role": "owner",
+      "updatedAt": "2026-12-14T17:50:00.000Z"
+    }
+  }
+}

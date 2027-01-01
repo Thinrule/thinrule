@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "project": {
+    "id": "my-app",
+    "name": "My Web App",
+    "upstreamUrl": "http://127.0.0.1:5173",
+    "proxyPort": 4196,
+    "boardPort": 4195,
+    "storybookUrl": "",
+    "storybookIndexPath": "",
+    "rulesPath": "thinrule.rules.md",
+    "stateGateMode": "warn"
+  },
+  "screens": [
+    {
+      "id": "home",
+      "group": "Core",
+      "title": "Dashboard Overview",
+      "route": "/",
+      "variants": [
+        { "id": "current", "label": "Current", "route": "/" },
+        { "id": "a", "label": "Variant A", "route": "/?variant=a" },
+        { "id": "b", "label": "Variant B", "route": "/?variant=b" }
+      ],
+      "states": [
+        { "id": "populated", "label": "Populated", "query": "" },
+        { "id": "empty", "label": "Empty", "query": "?state=empty" },
+        { "id": "loading", "label": "Loading", "query": "?state=loading" },
+        { "id": "error", "label": "Error", "query": "?state=error" }
+      ]
+    }
+  ]
+}

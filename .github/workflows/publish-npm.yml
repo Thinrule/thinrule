@@ -1,0 +1,55 @@
+name: Publish Thinrule Free to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+concurrency:
+  group: publish-npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm via Trusted Publishing (OIDC)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24 (native OIDC Trusted Publishing)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Ensure npm >= 11.5.1 for OIDC Trusted Publishing
+        run: |
+          npm --version
+          node -e "const v=require('child_process').execSync('npm -v').toString().trim().split('.').map(Number); if(v[0]<11||(v[0]===11&&v[1]<5)) process.exit(1)" || npm install -g npm@latest
+          npm --version
+
+      - name: Verify package metadata, tag parity, and CLI smoke
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const p = JSON.parse(fs.readFileSync('./package.json', 'utf8'));
+            if (p.name !== 'thinrule' || p.mcpName !== 'com.thinrule/thinrule') {
+              throw new Error('Unexpected package metadata: ' + p.name + ' / ' + p.mcpName);
+            }
+            const ref = process.env.GITHUB_REF || '';
+            if (ref.startsWith('refs/tags/v')) {
+              const tagVer = ref.slice('refs/tags/v'.length);
+              if (tagVer !== p.version) {
+                throw new Error('Tag v' + tagVer + ' does not match package.json version ' + p.version);
+              }
+            }
+            console.log('Verified', p.name, p.version, 'mcpName=' + p.mcpName);
+          "
+          node ./packages/cli/thinrule.mjs --version
+
+      - name: Publish to npm via OIDC (zero tokens, automatic provenance)
+        run: npm publish --provenance --access public

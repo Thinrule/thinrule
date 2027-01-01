@@ -1,0 +1,257 @@
+/* DEC-036 Live-only preview controls, 2-row narrow dock wrap, sticky thread actions, All N locate/status & Checks locate (<=300L) */
+
+/* 1. DEC-036 Muted Live-only controls on static screenshot & audit boards */
+.is-live-only-preview {
+  opacity: 0.72;
+  transition: opacity 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.is-live-only-preview:hover {
+  opacity: 1;
+}
+.dock-vp-group.is-live-only-preview {
+  display: inline-flex;
+  align-items: center;
+}
+.tr-live-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  background: color-mix(in srgb, var(--accent, #2563eb) 14%, transparent);
+  color: var(--accent-text, var(--accent, #2563eb));
+  border: 1px solid color-mix(in srgb, var(--accent, #2563eb) 28%, transparent);
+  flex-shrink: 0;
+}
+html[data-chrome="dark"] .tr-live-tag {
+  background: color-mix(in srgb, var(--accent, #60a5fa) 18%, transparent);
+  color: #93c5fd;
+  border-color: color-mix(in srgb, #93c5fd 30%, transparent);
+}
+.canvas-dock .seg-btn.is-live-only-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  inline-size: auto;
+  padding-inline: 6px;
+}
+.canvas-dock .seg-btn.dock-vp-icon-btn.is-live-only-preview {
+  inline-size: 26px;
+  padding-inline: 0;
+  justify-content: center;
+}
+.route-bar .route-ctrl-btn.is-live-only-preview {
+  gap: 4px;
+  padding-inline: 7px;
+  border-style: dashed;
+}
+.route-bar .route-ctrl-btn.is-live-only-preview .route-ctrl-val {
+  max-inline-size: none;
+}
+
+/* 2. Responsive 2-row compact fold for .canvas-dock on narrow stage widths (never clips right edge) */
+.canvas-dock {
+  block-size: auto;
+  min-block-size: 38px;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 4px;
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 16px);
+}
+.canvas-dock > .seg,
+.canvas-dock > .canvas-dock-nav,
+.canvas-dock > .dock-vp-group {
+  flex-shrink: 0;
+}
+@container stage (max-width: 780px) {
+  .canvas-dock {
+    padding: 5px 8px;
+    gap: 4px 5px;
+    border-radius: 14px;
+  }
+  .canvas-dock .canvas-dock-sep {
+    display: none;
+  }
+  .canvas-dock .dock-vp-label {
+    display: none;
+  }
+}
+@container stage (max-width: 560px) {
+  .canvas-dock .dock-mode-label,
+  .canvas-dock .hk {
+    display: none;
+  }
+  .canvas-dock .seg-btn.is-live-only-preview .tr-live-tag {
+    display: none;
+  }
+}
+
+/* 3. Sticky thread header & guaranteed visible Locate/Actions in long or collapsed cards */
+html[data-theme="thinrule"] .inbox-drawer .thread-card .thread-sticky-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 6;
+  isolation: isolate;
+  background-color: var(--tr-panel-bg, var(--surface, var(--bg, #ffffff)));
+  background-image: linear-gradient(var(--tr-row, transparent), var(--tr-row, transparent));
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  border-block-end: 1px solid color-mix(in srgb, var(--tr-seam, var(--border)) 65%, transparent);
+}
+html[data-theme="thinrule"] .inbox-drawer .thread-card.active .thread-sticky-header {
+  background-color: var(--tr-panel-bg, var(--surface, var(--bg, #ffffff)));
+  background-image: linear-gradient(var(--tr-active-card-bg, var(--tr-row, transparent)), var(--tr-active-card-bg, var(--tr-row, transparent)));
+}
+html[data-hw-skin="glass-final"][data-chrome="light"] .inbox-drawer .thread-card .thread-sticky-header {
+  background: #f4f7fc !important;
+  background-image: none !important;
+}
+html[data-hw-skin="glass-final"][data-chrome="light"] .inbox-drawer .thread-card.active .thread-sticky-header {
+  background: #fcfdff !important;
+  background-image: none !important;
+}
+html[data-hw-skin="glass-final"][data-chrome="dark"] .inbox-drawer .thread-card .thread-sticky-header {
+  background: #151b24 !important;
+  background-image: none !important;
+}
+html[data-hw-skin="glass-final"][data-chrome="dark"] .inbox-drawer .thread-card.active .thread-sticky-header {
+  background: #1d2532 !important;
+  background-image: none !important;
+}
+.inbox-drawer .thread-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  min-inline-size: 0;
+}
+.inbox-drawer .thread-head-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.inbox-drawer .thread-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+}
+.inbox-drawer .thread-head-meta .thread-viewport-pill {
+  flex-shrink: 0;
+  max-inline-size: none;
+  font-variant-numeric: tabular-nums;
+}
+.inbox-drawer .thread-head-actions .cmt-status-select,
+html[data-theme="thinrule"] .inbox-drawer .thread-head-actions .cmt-status-select {
+  block-size: 24px;
+  padding: 0 26px 0 8px;
+  background-position: right 8px center;
+  font-size: 12px;
+  min-inline-size: 112px;
+  max-inline-size: 148px;
+}
+.inbox-drawer .thread-card .thread-route-note {
+  margin: 6px 11px;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.inbox-drawer .thread-card .thread-route-note > :first-child {
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 4. All N list cards: inline locate button + compact status select */
+.all-comment-card .thread-head {
+  gap: 6px;
+}
+.all-comment-card .all-card-screen-title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--tr-ink-muted, var(--muted));
+}
+.all-comment-card .all-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+}
+.all-comment-card .all-status-select {
+  block-size: 24px;
+  padding: 0 24px 0 7px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  max-inline-size: 114px;
+}
+
+/* 5. Checks card Locate button & technical example locate row */
+.checks-human-foot {
+  align-items: center;
+}
+.checks-human-foot .checks-tech-details {
+  flex: 0 1 auto;
+}
+.checks-human-foot .checks-tech-details[open] {
+  flex: 1 0 100%;
+  order: 2;
+}
+.checks-human-foot .checks-tech-summary {
+  white-space: nowrap;
+}
+.checks-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+.checks-card-locate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  block-size: 26px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 550;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong, var(--border));
+  background: var(--surface-2);
+  color: var(--fg);
+}
+.checks-card-locate-btn:hover {
+  border-color: var(--accent, #2563eb);
+  color: var(--accent-text, var(--accent, #2563eb));
+}
+.checks-tech-ex-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+.checks-tech-ex-locate {
+  flex-shrink: 0;
+  inline-size: 20px;
+  block-size: 20px;
+  padding: 0;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1;
+}

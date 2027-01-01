@@ -1,0 +1,1124 @@
+/* ============================================================================
+   THINRULE · THEME 10: Thinrule Glass (CRYSTAL LIGHT + COOL SMOKED GLASS DARK)
+   Balanced architectural refractive glass:
+   - Light (Thinrule Crystal): cool ice-sky depth behind airy translucent glass
+     panels with dual 1px specular bevels and crisp obsidian primary CTA.
+   - Dark (Cool Smoked Glass): refined obsidian-arctic atmosphere behind true
+     translucent smoked glass panels with cool-white 1px optical rim and subtle
+     film micro-grain on outer chrome.
+   - Pro architectural geometry: crisp 8-9px soft-square controls & 14px glass
+     panels (no oversized pills on instrument buttons).
+   - Right-side settings & tool panels use thick high-density frosted glass
+     (96-97% opacity + 44px blur) so underlying comments NEVER bleed through.
+   - Central embedded app iframes remain 100% pure, color-true, zero filters.
+   ============================================================================ */
+
+html[data-hw-skin="glass-final"] {
+  --topbar-h: 48px;
+  --subbar-h: 44px;
+
+  /* Fine monochrome film micro-grain for Dark Smoked Glass outer chrome ONLY */
+  --gl-grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.8 0 0 0 -.45 1.8 0 0 0 -.45 1.8 0 0 0 -.45 0 0 0 0 .042'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+
+  --gl-blur-panel: blur(12px) saturate(145%);
+  --gl-blur-dock: blur(16px) saturate(155%);
+  --gl-blur-popover: blur(18px) saturate(140%);
+
+  --st-progress-bar: var(--progress);
+  --st-review-bar: var(--review);
+  --st-resolved-bar: var(--ok);
+  --st-open-bar: var(--open);
+  --st-progress-bg: var(--progress-bg);
+  --st-review-bg: var(--review-bg);
+  --st-resolved-bg: var(--ok-bg);
+  --st-open-bg: var(--open-bg);
+  --st-progress-border: var(--progress-border);
+  --st-review-border: var(--review-border);
+  --st-resolved-border: var(--ok-border);
+  --st-open-border: var(--open-border);
+}
+
+/* ----------------------------------------------------------------------------
+   1. LIGHT MODE TOKENS - Thinrule Crystal (Airy Ice-Sky Refractive Glass)
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"][data-chrome="light"] {
+  color-scheme: light;
+
+  --bg: #dce5f1;
+  --canvas: #dce5f1;
+  --bg-inbox: #dce5f1;
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-2: rgba(248, 251, 255, 0.5);
+  --surface-elevated: rgba(252, 253, 255, 0.96);
+  --hover: rgba(15, 23, 42, 0.06);
+
+  --tr-shell: rgba(255, 255, 255, 0.58);
+  --tr-row: rgba(255, 255, 255, 0.42);
+  --tr-row-hover: rgba(255, 255, 255, 0.68);
+  --tr-ctrl: rgba(255, 255, 255, 0.54);
+  --tr-active: rgba(255, 255, 255, 0.86);
+  --tr-fill: rgba(224, 234, 246, 0.82);
+  --tr-seam: rgba(15, 23, 42, 0.1);
+  --tr-dashed: rgba(51, 65, 85, 0.28);
+  --tr-active-card-bg: rgba(255, 255, 255, 0.84);
+  --tr-active-card-ring: rgba(15, 23, 42, 0.18);
+  --tr-highlight-ring: #475569;
+
+  --tr-ink: #0f172a;
+  --tr-ink-soft: #273449;
+  --tr-ink-muted: #526075;
+  --tr-icon: #334155;
+
+  --fg: var(--tr-ink);
+  --fg-soft: var(--tr-ink-soft);
+  --muted: var(--tr-ink-muted);
+  --faint: #64748b;
+
+  /* Crisp obsidian CTA on crystal glass */
+  --tr-cta-bg: #14171d;
+  --tr-cta-hover: #222731;
+  --tr-cta-fg: #ffffff;
+  --accent-cta: var(--tr-cta-bg);
+  --accent-cta-hover: var(--tr-cta-hover);
+  --accent-fg: var(--tr-cta-fg);
+  --accent: #2563eb;
+  --accent-text: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.14);
+  --accent-soft-strong: rgba(37, 99, 235, 0.22);
+  --focus: #2563eb;
+
+  /* DEC-012 Status Colors (Invariant) */
+  --progress: #2563eb;
+  --progress-bg: rgba(37, 99, 235, 0.11);
+  --progress-border: rgba(37, 99, 235, 0.34);
+  --st-progress-fg: #1d4ed8;
+  --st-progress-bg-hover: rgba(37, 99, 235, 0.18);
+
+  --review: #dc2626;
+  --review-bg: rgba(220, 38, 38, 0.1);
+  --review-border: rgba(220, 38, 38, 0.34);
+  --st-review-fg: #b91c1c;
+  --st-review-bg-hover: rgba(220, 38, 38, 0.16);
+
+  --ok: #15803d;
+  --ok-bg: rgba(21, 128, 61, 0.11);
+  --ok-border: rgba(21, 128, 61, 0.34);
+  --ok-cta: #15803d;
+  --ok-cta-hover: #166534;
+  --st-resolved-fg: #166534;
+  --st-resolved-bg-hover: rgba(21, 128, 61, 0.18);
+
+  --open: #b45309;
+  --open-bg: rgba(180, 83, 9, 0.11);
+  --open-border: rgba(180, 83, 9, 0.34);
+  --st-open-fg: #92400e;
+  --st-open-bg-hover: rgba(180, 83, 9, 0.18);
+
+  --unreviewed: #64748b;
+  --scrollbar-thumb: rgba(51, 65, 85, 0.26);
+  --scrollbar-thumb-hover: rgba(51, 65, 85, 0.44);
+  --scrollbar-track: transparent;
+
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --tr-input-border: rgba(15, 23, 42, 0.26);
+  --divider: rgba(15, 23, 42, 0.09);
+  --seg-active-bg: rgba(255, 255, 255, 0.86);
+  --seg-active-border: rgba(255, 255, 255, 0.96);
+  --card-border: rgba(255, 255, 255, 0.74);
+  --dot: rgba(15, 23, 42, 0.1);
+  --connector: #64748b;
+  --frosted-bg: rgba(255, 255, 255, 0.66);
+  --frosted-border: rgba(255, 255, 255, 0.86);
+
+  /* True refractive crystal glass chrome + thick non-bleeding settings slabs */
+  --gl-shell-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.66) 0%, rgba(242, 247, 255, 0.46) 52%, rgba(255, 255, 255, 0.6) 100%);
+  --gl-shell-bg-size: 100% 100%;
+  --gl-drawer-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 248, 255, 0.58) 100%);
+  --gl-dock-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.76) 0%, rgba(238, 245, 255, 0.58) 100%);
+  --gl-dock-bg-size: 100% 100%;
+  --gl-popover-bg: linear-gradient(162deg, rgba(252, 253, 255, 0.97) 0%, rgba(244, 248, 255, 0.96) 100%);
+  --gl-modal-bg: rgba(251, 253, 255, 0.98);
+  --gl-modal-grad: linear-gradient(162deg, rgba(252, 253, 255, 0.99) 0%, rgba(245, 248, 255, 0.97) 100%);
+  --gl-btn-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.76) 0%, rgba(236, 243, 252, 0.48) 100%);
+  --gl-btn-hover-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 249, 255, 0.72) 100%);
+  --gl-btn-active-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 246, 255, 0.86) 100%);
+  --gl-edge-pip: #ff3b30;
+  --gl-edge-pip-glow: rgba(255, 59, 48, 0.42);
+
+  --gl-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 1px 0 0 rgba(255, 255, 255, 0.68),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.28),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+  --gl-btn-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.26),
+    0 1px 3px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+  --gl-cta-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 4px 14px rgba(15, 23, 42, 0.24),
+    0 1px 3px rgba(15, 23, 42, 0.2);
+
+  --tr-panel-shadow:
+    var(--gl-rim),
+    0 12px 32px -10px rgba(15, 23, 42, 0.14);
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    0 10px 24px -8px rgba(15, 23, 42, 0.12);
+  --card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 0 0 1px rgba(15, 23, 42, 0.14),
+    0 16px 34px -8px rgba(15, 23, 42, 0.18);
+  --frame-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.88),
+    0 0 0 2px rgba(15, 23, 42, 0.08),
+    0 18px 46px -12px rgba(15, 23, 42, 0.2);
+  --dock-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.3),
+    0 0 0 1px rgba(15, 23, 42, 0.09),
+    0 16px 38px -8px rgba(15, 23, 42, 0.2);
+  --popover-shadow:
+    inset 0 1.5px 0 #ffffff,
+    inset 1px 0 0 rgba(255, 255, 255, 0.72),
+    0 0 0 1px rgba(15, 23, 42, 0.11),
+    0 24px 56px -12px rgba(15, 23, 42, 0.24);
+  --modal-shadow:
+    var(--gl-rim),
+    0 28px 68px -14px rgba(15, 23, 42, 0.28);
+
+  /* Luminous cool liquid-sky & pearl mist behind crystal panels */
+  --hw-desk:
+    radial-gradient(ellipse 68% 58% at 14% 12%, rgba(147, 197, 253, 0.36), transparent 68%),
+    radial-gradient(ellipse 62% 54% at 88% 84%, rgba(196, 181, 253, 0.24), transparent 70%),
+    radial-gradient(ellipse 50% 42% at 18% 92%, rgba(253, 230, 138, 0.18), transparent 66%),
+    linear-gradient(152deg, #dce6f3 0%, #e8eef7 48%, #d7e2f0 100%);
+  --hw-bezel:
+    0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 0 0 2px rgba(15, 23, 42, 0.08);
+  --hw-lift: 0 14px 36px -10px;
+}
+
+/* ----------------------------------------------------------------------------
+   2. DARK MODE TOKENS - COOL SMOKED GLASS (Balanced Obsidian + Arctic Sheen)
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"][data-chrome="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b0e14;
+  --canvas: #0b0e14;
+  --bg-inbox: #0b0e14;
+  --surface: rgba(24, 30, 40, 0.58);
+  --surface-2: rgba(34, 42, 54, 0.48);
+  --surface-elevated: rgba(22, 26, 34, 0.96);
+  --hover: rgba(226, 238, 255, 0.08);
+
+  --tr-shell: rgba(20, 25, 34, 0.58);
+  --tr-row: rgba(226, 238, 255, 0.052);
+  --tr-row-hover: rgba(226, 238, 255, 0.098);
+  --tr-ctrl: rgba(226, 238, 255, 0.082);
+  --tr-active: rgba(226, 238, 255, 0.16);
+  --tr-fill: rgba(226, 238, 255, 0.2);
+  --tr-seam: rgba(216, 232, 255, 0.12);
+  --tr-dashed: rgba(216, 232, 255, 0.3);
+  --tr-active-card-bg: rgba(226, 238, 255, 0.11);
+  --tr-active-card-ring: rgba(216, 232, 255, 0.24);
+  --tr-highlight-ring: #cbd5e1;
+
+  --tr-ink: #f4f7fc;
+  --tr-ink-soft: #d5deeb;
+  --tr-ink-muted: #9aa7bc;
+  --tr-icon: #d6dfec;
+
+  --fg: var(--tr-ink);
+  --fg-soft: var(--tr-ink-soft);
+  --muted: var(--tr-ink-muted);
+  --faint: #8996ab;
+
+  /* Luminous cool-pearl primary CTA */
+  --tr-cta-bg: rgba(246, 249, 255, 0.94);
+  --tr-cta-hover: #ffffff;
+  --tr-cta-fg: #0b0e14;
+  --accent-cta: var(--tr-cta-bg);
+  --accent-cta-hover: var(--tr-cta-hover);
+  --accent-fg: var(--tr-cta-fg);
+  --accent: #60a5fa;
+  --accent-text: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.18);
+  --accent-soft-strong: rgba(96, 165, 250, 0.28);
+  --focus: #93c5fd;
+
+  /* DEC-012 Status Colors (Invariant) */
+  --progress: #60a5fa;
+  --progress-bg: rgba(59, 130, 246, 0.18);
+  --progress-border: rgba(96, 165, 250, 0.42);
+  --st-progress-fg: #93c5fd;
+  --st-progress-bg-hover: rgba(59, 130, 246, 0.26);
+
+  --review: #f87171;
+  --review-bg: rgba(239, 68, 68, 0.18);
+  --review-border: rgba(248, 113, 113, 0.44);
+  --st-review-fg: #fca5a5;
+  --st-review-bg-hover: rgba(239, 68, 68, 0.26);
+
+  --ok: #34d399;
+  --ok-bg: rgba(16, 185, 129, 0.18);
+  --ok-border: rgba(52, 211, 153, 0.44);
+  --ok-cta: #15803d;
+  --ok-cta-hover: #166534;
+  --st-resolved-fg: #6ee7b7;
+  --st-resolved-bg-hover: rgba(16, 185, 129, 0.26);
+
+  --open: #fbbf24;
+  --open-bg: rgba(245, 158, 11, 0.18);
+  --open-border: rgba(251, 191, 36, 0.42);
+  --st-open-fg: #fde68a;
+  --st-open-bg-hover: rgba(245, 158, 11, 0.26);
+
+  --unreviewed: #8c98ac;
+  --scrollbar-thumb: rgba(216, 232, 255, 0.2);
+  --scrollbar-thumb-hover: rgba(216, 232, 255, 0.34);
+  --scrollbar-track: transparent;
+
+  --border: rgba(216, 232, 255, 0.13);
+  --border-strong: rgba(216, 232, 255, 0.28);
+  --tr-input-border: rgba(216, 232, 255, 0.3);
+  --divider: rgba(216, 232, 255, 0.1);
+  --seg-active-bg: rgba(226, 238, 255, 0.16);
+  --seg-active-border: rgba(226, 238, 255, 0.26);
+  --card-border: rgba(216, 232, 255, 0.13);
+  --dot: rgba(216, 232, 255, 0.13);
+  --connector: #7c899e;
+  --frosted-bg: rgba(22, 27, 36, 0.68);
+  --frosted-border: rgba(216, 232, 255, 0.18);
+
+  /* True translucent smoked glass chrome + thick 96% frosted glass settings slabs */
+  --gl-shell-bg:
+    var(--gl-grain-dark),
+    linear-gradient(148deg, rgba(44, 54, 70, 0.54) 0%, rgba(18, 22, 30, 0.52) 50%, rgba(28, 35, 48, 0.58) 100%);
+  --gl-shell-bg-size: 160px 160px, 100% 100%;
+  --gl-drawer-bg: linear-gradient(165deg, rgba(30, 37, 49, 0.64) 0%, rgba(16, 20, 28, 0.62) 100%);
+  --gl-dock-bg:
+    var(--gl-grain-dark),
+    linear-gradient(152deg, rgba(46, 56, 74, 0.66) 0%, rgba(18, 22, 30, 0.64) 100%);
+  --gl-dock-bg-size: 160px 160px, 100% 100%;
+  --gl-popover-bg: linear-gradient(162deg, rgba(20, 25, 34, 0.97) 0%, rgba(13, 17, 24, 0.97) 100%);
+  --gl-modal-bg: rgba(18, 23, 32, 0.98);
+  --gl-modal-grad: linear-gradient(162deg, rgba(22, 27, 37, 0.99) 0%, rgba(14, 18, 26, 0.98) 100%);
+  --gl-btn-bg: linear-gradient(165deg, rgba(226, 238, 255, 0.13) 0%, rgba(200, 220, 250, 0.05) 100%);
+  --gl-btn-hover-bg: linear-gradient(165deg, rgba(226, 238, 255, 0.2) 0%, rgba(200, 220, 250, 0.09) 100%);
+  --gl-btn-active-bg: linear-gradient(165deg, rgba(226, 238, 255, 0.26) 0%, rgba(200, 220, 250, 0.13) 100%);
+  --gl-edge-pip: #ff453a;
+  --gl-edge-pip-glow: rgba(255, 69, 58, 0.65);
+
+  --gl-rim:
+    inset 0 1px 0 rgba(228, 240, 255, 0.3),
+    inset 1px 0 0 rgba(220, 235, 255, 0.13),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(200, 220, 250, 0.15);
+  --gl-btn-rim:
+    inset 0 1px 0 rgba(228, 240, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(200, 220, 250, 0.14);
+  --gl-cta-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 16px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.26);
+
+  --tr-panel-shadow:
+    var(--gl-rim),
+    0 18px 42px -10px rgba(0, 0, 0, 0.62);
+  --card-shadow:
+    inset 0 1px 0 rgba(226, 238, 255, 0.2),
+    0 0 0 1px rgba(210, 226, 250, 0.12),
+    0 10px 28px -8px rgba(0, 0, 0, 0.56);
+  --card-shadow-hover:
+    inset 0 1px 0 rgba(226, 238, 255, 0.3),
+    0 0 0 1px rgba(210, 226, 250, 0.2),
+    0 16px 38px -8px rgba(0, 0, 0, 0.68);
+  --frame-shadow:
+    0 0 0 1px rgba(220, 236, 255, 0.18),
+    0 4px 16px rgba(0, 0, 0, 0.52),
+    0 24px 56px -10px rgba(0, 0, 0, 0.7);
+  --dock-shadow:
+    inset 0 1px 0 rgba(228, 240, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(210, 228, 255, 0.18),
+    0 18px 44px -8px rgba(0, 0, 0, 0.66);
+  --popover-shadow:
+    inset 0 1.5px 0 rgba(228, 240, 255, 0.28),
+    inset 1px 0 0 rgba(220, 235, 255, 0.11),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(206, 224, 250, 0.16),
+    0 28px 68px -10px rgba(0, 0, 0, 0.84);
+  --modal-shadow:
+    var(--gl-rim),
+    0 32px 76px -12px rgba(0, 0, 0, 0.84);
+
+  /* Balanced obsidian-arctic glass light atmosphere (subtle cool ice sheen, NOT loud navy) */
+  --hw-desk:
+    radial-gradient(ellipse 70% 56% at 14% 14%, rgba(120, 182, 248, 0.24), transparent 64%),
+    radial-gradient(ellipse 58% 52% at 88% 22%, rgba(154, 178, 214, 0.16), transparent 66%),
+    radial-gradient(ellipse 58% 46% at 18% 88%, rgba(108, 152, 224, 0.14), transparent 68%),
+    radial-gradient(ellipse 62% 46% at 82% 88%, rgba(255, 69, 58, 0.085), transparent 68%),
+    linear-gradient(155deg, #111620 0%, #0b0e14 52%, #11151e 100%);
+  --hw-bezel:
+    0 0 0 1px rgba(220, 236, 255, 0.18),
+    0 1px 0 1px rgba(220, 236, 255, 0.08);
+  --hw-lift: 0 16px 40px -10px;
+}
+
+/* ----------------------------------------------------------------------------
+   3. FLOATING GLASS CHROME SHELLS (60 FPS SINGLE-PASS BLUR BUDGET)
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"] :is(
+  #topbar.topbar,
+  .chapter-rail,
+  .inbox-filmstrip,
+  .route-bar,
+  .map-subbar
+) {
+  background: var(--gl-shell-bg);
+  background-size: var(--gl-shell-bg-size, 100% 100%);
+  backdrop-filter: var(--gl-blur-panel);
+  -webkit-backdrop-filter: var(--gl-blur-panel);
+  box-shadow: var(--tr-panel-shadow);
+  border: 0;
+}
+
+/* CRITICAL Chromium Backdrop-Root rule: #utility-rail hosts .board-popover descendants
+   (Appearance, Sound Tuner, Brain, Changes, Language, Shortcuts). Keeping backdrop-filter: none
+   on #utility-rail prevents creating a backdrop-root so every right-rail popover genuinely
+   blurs .inbox-drawer comments behind it into smooth visionOS frosted glass! */
+html[data-hw-skin="glass-final"] #utility-rail.utility-rail {
+  background: var(--gl-shell-bg);
+  background-size: var(--gl-shell-bg-size, 100% 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+}
+
+/* Review drawer & story bar: grain-free translucent glass for crisp reading */
+html[data-hw-skin="glass-final"] :is(
+  .inbox-drawer,
+  .screen-story-bar,
+  .comment-mode-banner
+) {
+  background: var(--gl-drawer-bg);
+  backdrop-filter: var(--gl-blur-panel);
+  -webkit-backdrop-filter: var(--gl-blur-panel);
+  box-shadow: var(--tr-panel-shadow);
+  border: 0;
+}
+
+html[data-hw-skin="glass-final"] :is(
+  .topbar,
+  .chapter-rail,
+  .inbox-filmstrip,
+  .route-bar,
+  .map-subbar,
+  .screen-story-bar,
+  .inbox-drawer
+) {
+  border-radius: 14px;
+}
+
+/* Clear inner sub-wrappers so glass never double-stacks */
+html[data-hw-skin="glass-final"] :is(
+  .film-head,
+  .film-list,
+  .drawer-tabs,
+  .cmt-filter-row,
+  .drawer-body,
+  .drawer-foot,
+  .rail-head,
+  .rail-legend
+) {
+  background: transparent;
+}
+
+/* ----------------------------------------------------------------------------
+   4. TOPBAR, ARCHITECTURAL GLASS CONTROLS & HIGH-CONTRAST CTA
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"] #topbar.topbar {
+  block-size: var(--topbar-h);
+  flex-basis: var(--topbar-h);
+}
+
+html[data-hw-skin="glass-final"] #topbar .vp-brand-btn {
+  background: var(--gl-btn-bg);
+  box-shadow: var(--gl-btn-rim);
+  border: 0;
+  border-radius: 8px;
+  color: var(--fg);
+}
+
+html[data-hw-skin="glass-final"] #topbar .vp-brand-btn:hover {
+  background: var(--gl-btn-hover-bg);
+}
+
+html[data-hw-skin="glass-final"] #topbar :is(.tb-crumb-btn, .btn-copy-link) {
+  color: var(--fg-soft);
+  border-radius: 7px;
+}
+
+html[data-hw-skin="glass-final"] #topbar :is(.tb-crumb-btn, .btn-copy-link):hover {
+  background: var(--gl-btn-bg);
+  color: var(--fg);
+}
+
+html[data-hw-skin="glass-final"] #topbar :is(.tb-project-dropdown, .tb-title) {
+  color: var(--fg);
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-right .btn-batch {
+  block-size: 34px;
+  min-block-size: 34px;
+  padding-inline: 14px;
+  border-radius: 9px;
+  background: var(--tr-cta-bg);
+  color: var(--tr-cta-fg);
+  box-shadow: var(--gl-cta-shadow);
+  border: 0;
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-right .btn-batch:hover:not(:disabled, .copied) {
+  background: var(--tr-cta-hover);
+  color: var(--tr-cta-fg);
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-right .tr-sb-gauge,
+html[data-hw-skin="glass-final"] #topbar .tb-score-pill,
+html[data-hw-skin="glass-final"] #topbar .tb-checks-pill,
+html[data-hw-skin="glass-final"] #topbar .tb-right .vp-connect-btn {
+  block-size: 34px;
+  min-block-size: 34px;
+  padding: 0 11px 0 9px;
+  border-radius: 9px;
+  background: var(--gl-btn-bg);
+  box-shadow: var(--gl-btn-rim);
+  border: 0;
+  color: var(--fg);
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-right .vp-connect-btn {
+  padding-inline: 11px;
+}
+
+html[data-hw-skin="glass-final"] #topbar .mobile-topbar :is(.tb-score-pill, .tb-checks-pill) {
+  block-size: 30px;
+  min-block-size: 30px;
+  padding: 0 8px;
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-right .tr-sb-gauge:hover,
+html[data-hw-skin="glass-final"] #topbar .tb-score-pill:hover,
+html[data-hw-skin="glass-final"] #topbar .tb-score-pill.active,
+html[data-hw-skin="glass-final"] #topbar .tb-checks-pill:hover,
+html[data-hw-skin="glass-final"] #topbar .tb-checks-pill.active,
+html[data-hw-skin="glass-final"] #topbar .tb-right .vp-connect-btn:hover:not(:disabled) {
+  background: var(--gl-btn-hover-bg);
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-checks-pill.is-fail {
+  color: var(--st-review-fg, var(--review));
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-checks-pill.is-pass {
+  color: var(--ok);
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-checks-pill.is-warn {
+  color: #b45309;
+}
+
+html[data-hw-skin="glass-final"][data-chrome="dark"] #topbar .tb-checks-pill.is-warn {
+  color: #fbbf24;
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-checks-pill.is-fail .tb-checks-dot {
+  background: var(--review);
+  box-shadow: 0 0 8px var(--gl-edge-pip-glow);
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-checks-pill.is-warn .tb-checks-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
+}
+
+html[data-hw-skin="glass-final"] #topbar .tb-checks-pill.is-pass .tb-checks-dot {
+  background: var(--ok);
+}
+
+html[data-hw-skin="glass-final"][data-chrome="light"] #topbar .tb-right .tr-sb-gauge .tr-sb-gauge-val {
+  color: #0f172a;
+}
+
+html[data-hw-skin="glass-final"][data-chrome="light"] #topbar .tb-right .tr-sb-gauge .tr-sb-gauge-lbl {
+  color: #526075;
+}
+
+html[data-hw-skin="glass-final"][data-chrome="dark"] #topbar .tb-right .tr-sb-gauge .tr-sb-gauge-lbl {
+  color: #9aa7bc;
+}
+
+html[data-hw-skin="glass-final"][data-chrome="dark"] #topbar .tb-right .tr-sb-gauge[data-state="ok"] .tr-sb-gauge-val {
+  color: #6ee7b7;
+}
+
+/* ----------------------------------------------------------------------------
+   5. LEFT SIDEBAR & LUMINOUS Y04 RED EDGE PIP
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"] :is(.chapter-rail, .inbox-filmstrip) .sidebar-world-switch {
+  border-radius: 9px;
+  padding: 2px;
+  background: var(--tr-row);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+html[data-hw-skin="glass-final"] :is(.chapter-rail, .inbox-filmstrip) .sidebar-world-btn {
+  border-radius: 7px;
+}
+
+html[data-hw-skin="glass-final"] :is(.chapter-rail, .inbox-filmstrip) .sidebar-world-btn.active {
+  background: var(--gl-btn-active-bg);
+  box-shadow: var(--gl-btn-rim);
+  color: var(--fg);
+}
+
+html[data-hw-skin="glass-final"] .film-search {
+  border-radius: 9px;
+  background: var(--tr-row);
+  border: 1px solid var(--border);
+}
+
+html[data-hw-skin="glass-final"] :is(.rail-screen-btn, .film-item) {
+  position: relative;
+  border-radius: 8px;
+}
+
+/* Inside expanded chapter frames, inner rows stay flush edge-to-edge */
+html[data-hw-skin="glass-final"] .chapter-group.is-expanded :is(.sub-list, .focus-sb-sub-list) :is(.rail-screen-btn, .sub-btn) {
+  border-radius: 0;
+}
+
+html[data-hw-skin="glass-final"] :is(.rail-screen-btn, .film-item).active {
+  background: var(--gl-btn-active-bg);
+  box-shadow: var(--gl-btn-rim);
+  color: var(--fg);
+}
+
+html[data-hw-skin="glass-final"] .chapter-group.is-expanded :is(.sub-list, .focus-sb-sub-list) :is(.rail-screen-btn, .sub-btn).active {
+  background: var(--tr-active);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--fg);
+}
+
+/* Signature luminous edge pill on active nav/screen/compare items (uses ::after so it NEVER collides
+   with base Thinrule's :not(:first-child)::before 1px row separator hairline or bends around corners) */
+html[data-hw-skin="glass-final"] :is(.rail-screen-btn, .all-map-btn, .sub-btn, .film-item, .story-compare-row).active {
+  position: relative;
+}
+
+html[data-hw-skin="glass-final"] :is(.rail-screen-btn, .all-map-btn, .sub-btn, .film-item, .story-compare-row).active::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 6px;
+  inline-size: 3px;
+  block-size: auto;
+  border-radius: 0 3px 3px 0;
+  background: var(--gl-edge-pip);
+  box-shadow: 0 0 10px var(--gl-edge-pip-glow);
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------------
+   6. ROUTE BAR & ARCHITECTURAL GLASS CONTROLS
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"] .route-bar :is(.route-pill-btn, .route-dd-trigger, .variant-host-btn, .route-comp-btn) {
+  border-radius: 8px;
+  background: var(--gl-btn-bg);
+  box-shadow: var(--gl-btn-rim);
+  border: 0;
+  color: var(--fg-soft);
+}
+
+html[data-hw-skin="glass-final"] .route-bar :is(.route-pill-btn, .route-dd-trigger, .variant-host-btn, .route-comp-btn):hover {
+  background: var(--gl-btn-hover-bg);
+  color: var(--fg);
+}
+
+html[data-hw-skin="glass-final"] .route-bar :is(.route-pill-btn, .route-dd-trigger).active,
+html[data-hw-skin="glass-final"] .route-bar .route-approve-btn.is-approved {
+  background: var(--ok-bg);
+  color: var(--st-resolved-fg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 0 1px var(--ok-border);
+}
+
+/* ----------------------------------------------------------------------------
+   7. FLOATING GLASS DOCK (.canvas-dock & .map-zoom-dock) - CRISP PRO GEOMETRY
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"] :is(.canvas-dock, .map-zoom-dock) {
+  border-radius: 13px;
+  corner-shape: round;
+  padding: 5px 7px;
+  background: var(--gl-dock-bg);
+  background-size: var(--gl-dock-bg-size, 100% 100%);
+  backdrop-filter: var(--gl-blur-dock);
+  -webkit-backdrop-filter: var(--gl-blur-dock);
+  box-shadow: var(--dock-shadow);
+  border: 0;
+}
+
+html[data-hw-skin="glass-final"] .canvas-dock :is(.seg-btn, .btn-icon, .dock-vp-btn, .dock-cc-btn) {
+  border-radius: 8px;
+}
+
+html[data-hw-skin="glass-final"] .canvas-dock :is(.seg-btn, .btn-icon, .dock-vp-btn, .dock-cc-btn):is(.active, .is-on, .active-vp) {
+  background: var(--gl-btn-active-bg);
+  box-shadow: var(--gl-btn-rim);
+  color: var(--fg);
+}
+
+html[data-hw-skin="glass-final"] .canvas-dock .dock-cc-btn.is-on .dock-cc-badge {
+  background: transparent;
+  color: var(--fg);
+  padding: 0 2px;
+}
+
+/* ----------------------------------------------------------------------------
+   8. FAR-RIGHT UTILITY RAIL (#utility-rail)
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"] #utility-rail.utility-rail {
+  inline-size: 44px;
+  flex-basis: 44px;
+  border-radius: 14px;
+  box-shadow: var(--tr-panel-shadow);
+}
+
+html[data-hw-skin="glass-final"] #utility-rail :is(.rail-icon-btn, .tr-sound-rail-btn, .account-avatar-btn) {
+  border-radius: 8px;
+  color: var(--tr-icon);
+}
+
+html[data-hw-skin="glass-final"] #utility-rail :is(.rail-icon-btn, .tr-sound-rail-btn, .account-avatar-btn):hover {
+  background: var(--gl-btn-hover-bg);
+  color: var(--fg);
+}
+
+html[data-hw-skin="glass-final"] #utility-rail .rail-icon-btn:is(.active, .is-eng-on, [aria-expanded="true"]) {
+  background: var(--gl-btn-active-bg);
+  box-shadow: var(--gl-btn-rim);
+  color: var(--fg);
+}
+
+/* ----------------------------------------------------------------------------
+   9. RIGHT DRAWER, TABS & READING CARDS (ZERO INNER BLUR FOR 60 FPS)
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"] .inbox-drawer :is(.drawer-tabs-bar, .changes-scope-tabs) {
+  border-radius: 9px;
+  padding: 2px;
+  background: var(--tr-row);
+}
+
+html[data-hw-skin="glass-final"][data-chrome="light"] .inbox-drawer :is(.drawer-tabs-bar, .changes-scope-tabs) {
+  background: rgba(15, 23, 42, 0.068);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+html[data-hw-skin="glass-final"] .inbox-drawer :is(.drawer-tab-btn, .changes-scope-btn) {
+  border-radius: 7px;
+}
+
+html[data-hw-skin="glass-final"] .inbox-drawer :is(.drawer-tab-btn, .changes-scope-btn).active {
+  background: var(--gl-btn-active-bg);
+  box-shadow: var(--gl-btn-rim);
+  color: var(--fg);
+}
+
+html[data-hw-skin="glass-final"][data-chrome="light"] .inbox-drawer :is(.drawer-tab-btn, .changes-scope-btn).active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 1px 3px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+html[data-hw-skin="glass-final"][data-chrome="light"] .inbox-drawer .cmt-filter-pill.active {
+  background: #14171d;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+  font-weight: 600;
+}
+
+html[data-hw-skin="glass-final"][data-chrome="dark"] .inbox-drawer .cmt-filter-pill.active {
+  background: #f4f7fc;
+  color: #0f172a;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  font-weight: 600;
+}
+
+html[data-hw-skin="glass-final"] :is(.comment-card, .thread-card, .all-comment-card, .drawer-empty-card),
+html[data-hw-skin="glass-final"] .inbox-drawer :is(.comment-card, .thread-card, .all-comment-card, .drawer-empty-card) {
+  border-radius: 10px;
+  background: var(--tr-row);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-hw-skin="glass-final"] :is(.comment-card, .thread-card, .all-comment-card).active,
+html[data-hw-skin="glass-final"] .inbox-drawer :is(.comment-card, .thread-card, .all-comment-card).active {
+  background: var(--tr-active-card-bg);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+}
+
+/* ----------------------------------------------------------------------------
+   10. POPOVERS, DROPDOWNS & MODALS (THICK 96% FROSTED GLASS, ZERO TEXT BLEED)
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"][data-chrome] .board-popover,
+html[data-hw-skin="glass-final"][data-chrome] .shortcuts-popover,
+html[data-hw-skin="glass-final"][data-chrome] .board-popover:is(
+  .score-popover,
+  .board-popover-score,
+  .checks-popover,
+  .board-popover-checks,
+  .brain-popover,
+  .changes-popover,
+  .board-popover-changes,
+  .theme-popover,
+  .theme-studio-popover,
+  .board-popover-studio,
+  .lang-popover,
+  .account-popover
+),
+html[data-hw-skin="glass-final"][data-chrome] :is(.modal, .mcp-modal-card, .vp-dialog, .cmd-palette-card, .login-card, .shot-lightbox-inner, .option-preview-modal-card),
+html[data-hw-skin="glass-final"][data-chrome] .checks-prompt-dialog,
+html[data-hw-skin="glass-final"][data-chrome] .pin-popover,
+html[data-hw-skin="glass-final"][data-chrome] .pin-composer,
+html[data-hw-skin="glass-final"][data-chrome] .pin-thread-popover,
+html[data-hw-skin="glass-final"][data-chrome] .board-tooltip {
+  background-color: var(--gl-modal-bg);
+  background-image: var(--gl-popover-bg);
+  backdrop-filter: var(--gl-blur-popover);
+  -webkit-backdrop-filter: var(--gl-blur-popover);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--popover-shadow);
+  color: var(--fg);
+}
+
+/* Dense opaque Thinrule Glass for all 6 system modals (zero text bleed) */
+html[data-hw-skin="glass-final"][data-chrome="light"] :is(.mcp-modal-card, .vp-dialog, .cmd-palette-card, .login-card, .shot-lightbox-inner, .option-preview-modal-card) {
+  background-color: rgba(251, 253, 255, 0.98);
+  background-image: var(--gl-modal-grad);
+  box-shadow: var(--modal-shadow);
+}
+html[data-hw-skin="glass-final"][data-chrome="dark"] :is(.mcp-modal-card, .vp-dialog, .cmd-palette-card, .login-card, .shot-lightbox-inner, .option-preview-modal-card) {
+  background-color: rgba(18, 23, 32, 0.98);
+  background-image: var(--gl-modal-grad);
+  box-shadow: var(--modal-shadow);
+}
+
+html[data-hw-skin="glass-final"][data-chrome="light"] .board-popover.checks-popover,
+html[data-hw-skin="glass-final"][data-chrome="light"] .board-popover.board-popover-checks,
+html[data-hw-skin="glass-final"][data-chrome="light"] .board-popover.board-popover-score,
+html[data-hw-skin="glass-final"][data-chrome="light"] .board-popover.board-popover-changes,
+html[data-hw-skin="glass-final"][data-chrome="light"] .board-popover.board-popover-studio,
+html[data-hw-skin="glass-final"][data-chrome="light"] .board-popover.board-popover-release,
+html[data-hw-skin="glass-final"][data-chrome="light"] .board-popover.tr-inline-text-bar,
+html[data-hw-skin="glass-final"][data-chrome="light"] .shortcuts-popover,
+html[data-hw-skin="glass-final"][data-chrome="light"] .pin-composer,
+html[data-hw-skin="glass-final"][data-chrome="light"] .pin-thread-popover,
+html[data-hw-skin="glass-final"][data-chrome="light"] .checks-prompt-dialog {
+  background-color: rgba(252, 253, 255, 0.97);
+  background-image: linear-gradient(162deg, rgba(252, 253, 255, 0.98) 0%, rgba(242, 246, 254, 0.96) 100%);
+}
+
+html[data-hw-skin="glass-final"][data-chrome="dark"] .board-popover.checks-popover,
+html[data-hw-skin="glass-final"][data-chrome="dark"] .board-popover.board-popover-checks,
+html[data-hw-skin="glass-final"][data-chrome="dark"] .board-popover.board-popover-score,
+html[data-hw-skin="glass-final"][data-chrome="dark"] .board-popover.board-popover-changes,
+html[data-hw-skin="glass-final"][data-chrome="dark"] .board-popover.board-popover-studio,
+html[data-hw-skin="glass-final"][data-chrome="dark"] .board-popover.board-popover-release,
+html[data-hw-skin="glass-final"][data-chrome="dark"] .board-popover.tr-inline-text-bar,
+html[data-hw-skin="glass-final"][data-chrome="dark"] .shortcuts-popover,
+html[data-hw-skin="glass-final"][data-chrome="dark"] .pin-composer,
+html[data-hw-skin="glass-final"][data-chrome="dark"] .pin-thread-popover,
+html[data-hw-skin="glass-final"][data-chrome="dark"] .checks-prompt-dialog {
+  background-color: rgba(18, 23, 32, 0.97);
+  background-image: linear-gradient(162deg, rgba(20, 25, 34, 0.98) 0%, rgba(12, 15, 22, 0.97) 100%);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .tr-inline-text-bar .te-bar-save-btn {
+  box-shadow: var(--gl-cta-shadow);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .thread-delete-btn.is-confirming {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #ef4444;
+  box-shadow: none;
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .board-popover-release .rel-head-btn {
+  border: 0;
+  background: var(--gl-btn-bg);
+  box-shadow: var(--gl-btn-rim);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .board-popover-release .rel-head-btn:hover {
+  background: var(--gl-btn-hover-bg);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .board-popover-release .rel-pop-tabs {
+  border: 0;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .board-popover-release .rel-pop-tab.active {
+  background: var(--gl-btn-active-bg);
+  box-shadow: var(--gl-btn-rim);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .checks-popover .ck-icon-btn,
+html[data-hw-skin="glass-final"][data-chrome] .checks-popover .ck-mini-btn,
+html[data-hw-skin="glass-final"][data-chrome] .checks-popover .ck-foot-secondary,
+html[data-hw-skin="glass-final"][data-chrome] .checks-prompt-dialog .ck-icon-btn {
+  border: 0;
+  background: var(--gl-btn-bg);
+  box-shadow: var(--gl-btn-rim);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .checks-popover .ck-icon-btn:hover:not(:disabled),
+html[data-hw-skin="glass-final"][data-chrome] .checks-popover .ck-mini-btn:hover,
+html[data-hw-skin="glass-final"][data-chrome] .checks-popover .ck-foot-secondary:hover,
+html[data-hw-skin="glass-final"][data-chrome] .checks-prompt-dialog .ck-icon-btn:hover {
+  background: var(--gl-btn-hover-bg);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .checks-popover .ck-tabs {
+  border: 0;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .checks-popover .ck-tab.active {
+  background: var(--gl-btn-active-bg);
+  box-shadow: var(--gl-btn-rim);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .checks-popover .ck-foot-cta,
+html[data-hw-skin="glass-final"][data-chrome] .checks-prompt-dialog .ck-foot-cta {
+  box-shadow: var(--gl-cta-shadow);
+}
+
+html[data-hw-skin="glass-final"][data-chrome] .board-tooltip {
+  border-radius: 10px;
+}
+
+html[data-hw-skin="glass-final"][data-chrome="dark"] .route-bar .route-ctrl-popover {
+  background: linear-gradient(162deg, rgba(22, 27, 36, 0.96) 0%, rgba(14, 17, 24, 0.97) 100%);
+}
+
+html[data-hw-skin="glass-final"][data-chrome="light"] .route-bar .route-ctrl-popover {
+  background: linear-gradient(162deg, rgba(252, 253, 255, 0.97) 0%, rgba(244, 248, 254, 0.96) 100%);
+}
+
+/* ----------------------------------------------------------------------------
+   11. 2D SPATIAL MAP & NEUTRAL COMPARE GUARD
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"] .map-card {
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: none;
+}
+
+html[data-hw-skin="glass-final"] .map-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Neutral Compare Guard so A/B side-by-side has 100% uniform backdrop */
+html[data-hw-skin="glass-final"] .inbox-center:has(
+  .seg-compare-layout,
+  .variant-split-btn.active,
+  .compare-variant-center-bar,
+  .compare-twoup-grid,
+  .compare-stage-overlay
+) #stage-scroll {
+  background: var(--canvas);
+}
+
+/* Strict Zone 3 iframe purity */
+html[data-hw-skin="glass-final"] :is(.live-iframe, .compare-before-iframe, .compare-twoup-iframe) {
+  filter: none;
+  backdrop-filter: none;
+  mix-blend-mode: normal;
+}
+
+/* Mobile <= 900px clean full-bleed glass */
+@media (max-width: 900px) {
+  html[data-hw-skin="glass-final"] :is(.topbar, .route-bar, .map-subbar, .screen-story-bar, .inbox-drawer) {
+    border-radius: 0;
+  }
+}
+
+/* Forced colors / reduced transparency accessibility fallback */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-hw-skin="glass-final"][data-chrome="light"] {
+    --gl-shell-bg: #f1f5fa;
+    --gl-drawer-bg: #f6f8fc;
+    --gl-dock-bg: #f4f7fc;
+    --gl-popover-bg: #ffffff;
+  }
+  html[data-hw-skin="glass-final"][data-chrome="dark"] {
+    --gl-shell-bg: #171b22;
+    --gl-drawer-bg: #151820;
+    --gl-dock-bg: #1a1f28;
+    --gl-popover-bg: #1c212b;
+  }
+  html[data-hw-skin="glass-final"] * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   12. OPTICAL MICRO-CRAFT (P1 0.5px RETINA + PADDING-BOX, P3 TACTILE CLICK)
+   ---------------------------------------------------------------------------- */
+
+html[data-hw-skin="glass-final"] :is(
+  #topbar.topbar,
+  .chapter-rail,
+  .inbox-filmstrip,
+  .route-bar,
+  .map-subbar,
+  .inbox-drawer,
+  .screen-story-bar,
+  .comment-mode-banner,
+  .canvas-dock,
+  .map-zoom-dock,
+  .board-popover,
+  .shortcuts-popover,
+  .modal,
+  .pin-composer,
+  .pin-thread-popover,
+  .map-card,
+  .comment-card, .thread-card,
+  .all-comment-card,
+  .btn,
+  .btn-batch,
+  .tb-score-pill,
+  .tb-checks-pill,
+  .vp-connect-btn,
+  .tr-sb-gauge
+) {
+  background-clip: padding-box;
+}
+
+@media (min-resolution: 2dppx) {
+  html[data-hw-skin="glass-final"][data-chrome="light"] {
+    --gl-rim:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0.5px 0 0 rgba(255, 255, 255, 0.72),
+      inset 0 -0.5px 0 rgba(148, 163, 184, 0.28),
+      0 0 0 0.5px rgba(15, 23, 42, 0.11);
+    --gl-btn-rim:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -0.5px 0 rgba(148, 163, 184, 0.26),
+      0 1px 2px rgba(15, 23, 42, 0.07),
+      0 0 0 0.5px rgba(15, 23, 42, 0.11);
+    --card-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 0 0 0.5px rgba(15, 23, 42, 0.1),
+      0 1px 2px rgba(15, 23, 42, 0.05);
+    --card-shadow-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      0 0 0 0.5px rgba(15, 23, 42, 0.18),
+      0 8px 22px -6px rgba(15, 23, 42, 0.13);
+  }
+
+  html[data-hw-skin="glass-final"][data-chrome="dark"] {
+    --gl-rim:
+      inset 0 1px 0 rgba(228, 240, 255, 0.3),
+      inset 0.5px 0 0 rgba(220, 235, 255, 0.14),
+      inset 0 -0.5px 0 rgba(255, 255, 255, 0.06),
+      0 0 0 0.5px rgba(200, 220, 250, 0.18);
+    --gl-btn-rim:
+      inset 0 1px 0 rgba(228, 240, 255, 0.3),
+      inset 0 -0.5px 0 rgba(0, 0, 0, 0.4),
+      0 2px 8px rgba(0, 0, 0, 0.34),
+      0 0 0 0.5px rgba(200, 220, 250, 0.18);
+    --card-shadow:
+      inset 0 1px 0 rgba(226, 238, 255, 0.2),
+      0 0 0 0.5px rgba(210, 226, 250, 0.15),
+      0 4px 12px -4px rgba(0, 0, 0, 0.42);
+  }
+
+  html[data-hw-skin="glass-final"] :is(.map-card, .film-search) {
+    border-width: 0.5px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-hw-skin="glass-final"] :is(
+    #topbar .vp-brand-btn,
+    #topbar .tb-right .btn-batch,
+    #topbar .tb-right .tr-sb-gauge,
+    #topbar .tb-score-pill,
+    #topbar .tb-checks-pill,
+    #topbar .tb-right .vp-connect-btn,
+    .route-bar :is(.route-pill-btn, .route-dd-trigger, .variant-host-btn, .route-comp-btn, .route-ctrl-btn, .route-approve-btn),
+    .canvas-dock :is(.seg-btn, .btn-icon, .dock-vp-btn, .dock-cc-btn),
+    .map-zoom-dock :is(.seg-btn, .btn-icon),
+    #utility-rail :is(.rail-icon-btn, .tr-sound-rail-btn, .account-avatar-btn),
+    .inbox-drawer :is(.drawer-tab-btn, .changes-scope-btn, .cmt-filter-pill),
+    .sidebar-world-btn,
+    .btn
+  ) {
+    transition:
+      scale 120ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 140ms ease,
+      box-shadow 140ms ease,
+      color 140ms ease;
+  }
+
+  html[data-hw-skin="glass-final"] :is(
+    #topbar .vp-brand-btn,
+    #topbar .tb-right .btn-batch,
+    #topbar .tb-right .tr-sb-gauge,
+    #topbar .tb-score-pill,
+    #topbar .tb-checks-pill,
+    #topbar .tb-right .vp-connect-btn,
+    .route-bar :is(.route-pill-btn, .route-dd-trigger, .variant-host-btn, .route-comp-btn, .route-ctrl-btn, .route-approve-btn),
+    .canvas-dock :is(.seg-btn, .btn-icon, .dock-vp-btn, .dock-cc-btn),
+    .map-zoom-dock :is(.seg-btn, .btn-icon),
+    #utility-rail :is(.rail-icon-btn, .tr-sound-rail-btn, .account-avatar-btn),
+    .inbox-drawer :is(.drawer-tab-btn, .changes-scope-btn, .cmt-filter-pill),
+    .sidebar-world-btn,
+    .btn
+  ):active:not(:disabled) {
+    scale: 0.97;
+  }
+}
