@@ -1,0 +1,49 @@
+{
+  "name": "@thinrule/bridge",
+  "version": "0.2.0",
+  "type": "module",
+  "homepage": "https://thinrule.com",
+  "license": "MIT",
+  "description": "Zero-dependency isolated reverse proxy, universal postMessage browser bridge, compatibility doctor, and read-only local MCP server for Thinrule.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "files": [
+    "LICENSE",
+    "THIRD_PARTY_LICENSES.md",
+    "bridge-client.js",
+    "checks-lite-g02.mjs",
+    "checks-lite.mjs",
+    "cli.mjs",
+    "doctor.mjs",
+    "inspect.mjs",
+    "mcp.mjs",
+    "proxy.mjs",
+    "state-audit.mjs",
+    "style-audit.mjs"
+  ],
+  "bin": {
+    "bridge": "./cli.mjs",
+    "thinrule-bridge": "./cli.mjs",
+    "thinrule-doctor": "./doctor.mjs",
+    "thinrule-inspect": "./inspect.mjs",
+    "thinrule-proxy": "./proxy.mjs"
+  },
+  "exports": {
+    ".": "./proxy.mjs",
+    "./cli.mjs": "./cli.mjs",
+    "./proxy.mjs": "./proxy.mjs",
+    "./doctor.mjs": "./doctor.mjs",
+    "./checks-lite-g02.mjs": "./checks-lite-g02.mjs",
+    "./checks-lite.mjs": "./checks-lite.mjs",
+    "./state-audit.mjs": "./state-audit.mjs",
+    "./style-audit.mjs": "./style-audit.mjs",
+    "./inspect.mjs": "./inspect.mjs",
+    "./mcp.mjs": "./mcp.mjs",
+    "./bridge-client.js": "./bridge-client.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

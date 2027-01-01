@@ -1,0 +1,58 @@
+name: Propose a 0-token UI Check
+description: Suggest a deterministic, zero-LLM layout, typography, or accessibility check for Thinrule
+title: "[Check Proposal]: "
+labels: ["check-proposal", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thinrule checks run deterministically in the browser with **zero LLM tokens** and strict false-positive discipline.
+        Read `CONTRIBUTING_CHECKS.md` first to understand how checks fit into Free (open core rules) vs Pro (full 33-rule suite & Brain rules).
+  - type: input
+    id: rule_name
+    attributes:
+      label: Short check name
+      placeholder: "e.g. Overlapping sticky header on narrow viewports"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Geometry / Layout Overflow
+        - Typography / Wrapping / Clipping
+        - Optical Craft / Spacing / Alignment
+        - Accessibility / Touch Ergonomics
+        - State / Broken Media / Forms
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Exact UI defect it catches
+      description: Describe the real visual bug a human sees in 2-3 sentences.
+      placeholder: "When a sticky topbar wraps on 768px, it overlaps the first line of the page H1..."
+    validations:
+      required: true
+  - type: textarea
+    id: detection
+    attributes:
+      label: Deterministic DOM / Computed Style signal (0-LLM)
+      description: How can the browser measure this reliably via getBoundingClientRect / getComputedStyle / DOM state without guessing?
+      placeholder: "Compare sticky header bottom rect against first visible heading top rect..."
+    validations:
+      required: true
+  - type: textarea
+    id: false_positives
+    attributes:
+      label: Known false-positive traps & guardrails
+      description: List legitimate designs (e.g. intentional carousels, sr-only text, modals) that must NOT trigger this check.
+      placeholder: "Ignore overflow-x: auto horizontal scrollers and elements with aria-hidden=true."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal HTML/CSS repro or screenshot link
+      placeholder: "Paste a minimal HTML snippet or describe how to reproduce on a local app."
