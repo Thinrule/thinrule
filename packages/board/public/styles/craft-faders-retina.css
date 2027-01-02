@@ -1,0 +1,36 @@
+/* Thinrule Free shim: Base Thinrule Minimalistic 0.5px Retina seams & padding-box (9 Studio faders live in Pro) */
+@media (min-resolution: 2dppx) {
+  .pin-region {
+    --region-border-width: 0.5px;
+  }
+}
+
+html[data-theme="thinrule"]:not([data-hw-skin$="-final"]) :is(
+  .topbar,
+  .chapter-rail,
+  .inbox-filmstrip,
+  .route-bar,
+  .inbox-drawer,
+  .canvas-dock,
+  .board-popover,
+  .map-card,
+  .comment-card, .thread-card,
+  .all-comment-card,
+  .btn,
+  .btn-batch
+) {
+  background-clip: padding-box;
+}
+
+@media (min-resolution: 2dppx) {
+  html[data-theme="thinrule"][data-chrome="light"]:not([data-hw-skin$="-final"]) {
+    --tr-panel-shadow: inset 0 0 0 0.5px rgb(20 20 24 / 0.11), 0 8px 24px rgb(20 20 30 / 0.08);
+    --card-shadow: inset 0 0 0 0.5px rgb(20 20 24 / 0.1), 0 1px 2px rgb(20 20 30 / 0.04);
+    --card-shadow-hover: inset 0 0 0 0.5px rgb(20 20 24 / 0.2), 0 6px 18px rgb(20 20 30 / 0.08);
+  }
+
+  html[data-theme="thinrule"][data-chrome="dark"]:not([data-hw-skin$="-final"]) {
+    --tr-panel-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.11), 0 10px 28px rgb(0 0 0 / 0.42);
+    --card-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.28);
+  }
+}

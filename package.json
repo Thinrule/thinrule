@@ -1,0 +1,46 @@
+{
+  "name": "thinrule",
+  "mcpName": "com.thinrule/thinrule",
+  "version": "0.4.0",
+  "private": false,
+  "type": "module",
+  "homepage": "https://thinrule.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thinrule/thinrule.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Thinrule/thinrule/issues"
+  },
+  "keywords": [
+    "ui-review",
+    "mcp",
+    "claude-code",
+    "cursor",
+    "codex",
+    "ai-coding",
+    "visual-qa",
+    "frontend",
+    "localhost",
+    "design-review"
+  ],
+  "license": "MIT",
+  "description": "Thinrule Free: inspect live UI across all screens, drop DOM pins, edit copy inline, run 4 deterministic layout/text checks, and hand off tasks to any coding agent over 3-tool MCP.",
+  "thinruleEdition": "free",
+  "sourceCommit": "5ec83e840f51",
+  "releaseDate": "2027-01-02",
+  "bin": {
+    "thinrule": "./packages/cli/thinrule.mjs"
+  },
+  "scripts": {
+    "board": "node packages/board/server.mjs",
+    "cli": "node packages/cli/thinrule.mjs",
+    "doctor": "node packages/bridge/doctor.mjs",
+    "proxy": "node packages/bridge/proxy.mjs",
+    "inspect": "node packages/bridge/inspect.mjs"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

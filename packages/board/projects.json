@@ -1,0 +1,17 @@
+{
+  "schema": "thinrule-board-projects.v1",
+  "defaultProject": "demo",
+  "projects": [
+    {
+      "id": "demo",
+      "uidPrefix": "TR",
+      "title": "Relay Cloud",
+      "subtitle": "Live Demo Workspace",
+      "seedPath": "seed-catalog.json",
+      "stateFile": "board-state.json",
+      "backupPrefix": "board-state-",
+      "appPreviewDir": "../../demo",
+      "legacyRoutes": true
+    }
+  ]
+}

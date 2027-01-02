@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-theme="thinrule" data-chrome="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Thinrule</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%20fill%3D%27none%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23111215%27%2F%3E%3Crect%20x%3D%2712.8%27%20y%3D%274.2%27%20width%3D%276.4%27%20height%3D%276.4%27%20rx%3D%272%27%20fill%3D%27%23FFFFFF%27%2F%3E%3Crect%20x%3D%2721.2%27%20y%3D%274.2%27%20width%3D%276.4%27%20height%3D%276.4%27%20rx%3D%272%27%20fill%3D%27%23FFFFFF%27%2F%3E%3Crect%20x%3D%274.4%27%20y%3D%2712.6%27%20width%3D%276.4%27%20height%3D%276.4%27%20rx%3D%272%27%20fill%3D%27%23FFFFFF%27%2F%3E%3Crect%20x%3D%274.4%27%20y%3D%2721%27%20width%3D%276.4%27%20height%3D%276.4%27%20rx%3D%272%27%20fill%3D%27%23FFFFFF%27%2F%3E%3Crect%20x%3D%2712.8%27%20y%3D%2712.6%27%20width%3D%276.4%27%20height%3D%276.4%27%20rx%3D%272%27%20fill%3D%27%23FFFFFF%27%2F%3E%3Crect%20x%3D%2721.2%27%20y%3D%2721%27%20width%3D%276.4%27%20height%3D%276.4%27%20rx%3D%272%27%20fill%3D%27%23FFFFFF%27%2F%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M7.6%203.7A3.7%203.7%200%201%200%207.6%2011.1A3.7%203.7%200%201%200%207.6%203.7ZM7.6%206.1A1.3%201.3%200%201%201%207.6%208.7A1.3%201.3%200%201%201%207.6%206.1Z%27%20fill%3D%27%23EF5347%27%2F%3E%3C%2Fsvg%3E"
+    />
+    <link rel="stylesheet" href="./thinrule.css" />
+    <link rel="stylesheet" href="./styles/craft-typography-oled.css" />
+    <link rel="stylesheet" href="./styles/craft-faders-retina.css" />
+    <link rel="stylesheet" href="./styles/craft-stage-controls.css" />
+    <link rel="stylesheet" href="./styles/popovers-and-previews.css" />
+    <link rel="stylesheet" href="./styles/etalon-shell.css" />
+    <link rel="stylesheet" href="./styles/core-microlandings.css" />
+    <link rel="stylesheet" href="./styles/checks-popover.css" />
+    <link rel="stylesheet" href="./styles/thread-enhancements.css" />
+    <link rel="stylesheet" href="./styles/stage-live-ux.css" />
+    <link rel="stylesheet" href="./styles/xray-overlay.css" />
+    <style id="hw-boot-guard"> html.hw-booting body { visibility: hidden; } </style>
+    <script>
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var theme = 'thinrule';
+        document.documentElement.dataset.theme = theme;
+        if (sp.get('embed') === '1' || window.self !== window.top) {
+          document.documentElement.dataset.embed = '1';
+        }
+        var urlChrome = (sp.get('chrome') || '').toLowerCase();
+        var storedChrome = '';
+        try {
+          storedChrome = (localStorage.getItem('thinrule_chrome_' + theme) || '').toLowerCase();
+          if (!storedChrome) {
+            storedChrome = (localStorage.getItem('thinrule_chrome_graphite') || localStorage.getItem('thinrule_board_chrome') || '').toLowerCase();
+          }
+        } catch (storageErr2) {
+          storedChrome = '';
+        }
+        if (urlChrome === 'dark' || urlChrome === 'light') {
+          document.documentElement.dataset.chrome = urlChrome;
+        } else if (storedChrome === 'dark' || storedChrome === 'light') {
+          document.documentElement.dataset.chrome = storedChrome;
+        } else {
+          document.documentElement.dataset.chrome = 'light';
+        }
+
+        var validSkins = {
+          'base': 1,
+          'bdsr-final': 1,
+          'stealth-final': 1,
+          'matrix-final': 1,
+          'aluminum-final': 1,
+          'architect-final': 1,
+          'r1-titanium-final': 1,
+          'r1-nomad-final': 1,
+          'r1-precision-final': 1,
+          'glass-final': 1
+        };
+        var urlSkin = (sp.get('skin') || '').trim().toLowerCase();
+        var savedSkin = '';
+        try {
+          savedSkin = (localStorage.getItem('board_hw_skin_v1') || '').trim().toLowerCase();
+        } catch (storageErr3) {}
+        var serverDefaultSkin = (document.documentElement.dataset.defaultSkin || '').trim().toLowerCase();
+        var hwSkin = validSkins[urlSkin]
+          ? urlSkin
+          : validSkins[savedSkin]
+            ? savedSkin
+            : validSkins[serverDefaultSkin]
+              ? serverDefaultSkin
+              : 'glass-final';
+        var urlAcc = (sp.get('accent') || '').trim().toLowerCase();
+        var savedAcc = '';
+        try {
+          savedAcc = (localStorage.getItem('board_hw_accent_v1') || '').trim().toLowerCase();
+        } catch (storageErr4) {}
+        var hwAcc = urlAcc === 'cyan' || urlAcc === 'orange' ? urlAcc : savedAcc === 'cyan' || savedAcc === 'orange' ? savedAcc : 'orange';
+        document.documentElement.dataset.hwSkin = hwSkin;
+        document.documentElement.dataset.hwTheme = hwSkin === 'base' ? 'base' : hwSkin.replace(/-final$/, '');
+        document.documentElement.dataset.hwAccent = hwAcc;
+
+        if (hwSkin !== 'base') {
+          document.documentElement.classList.add('hw-booting');
+          var pendingCss = 2;
+          var releaseBoot = function () {
+            document.documentElement.classList.remove('hw-booting');
+          };
+          var onCssDone = function () {
+            pendingCss -= 1;
+            if (pendingCss <= 0) releaseBoot();
+          };
+          setTimeout(releaseBoot, 280);
+
+          var assetVer = (document.documentElement.dataset.assetVer || '').trim();
+          var vq = assetVer ? '?v=' + encodeURIComponent(assetVer) : '';
+
+          var l1 = document.createElement('link');
+          l1.id = 'board-hw-skin-css';
+          l1.rel = 'stylesheet';
+          l1.href = './themes/' + hwSkin + '.css' + vq;
+          l1.onload = onCssDone;
+          l1.onerror = onCssDone;
+          document.head.appendChild(l1);
+
+          var l2 = document.createElement('link');
+          l2.id = 'board-hw-polish-css';
+          l2.rel = 'stylesheet';
+          l2.href = './themes/hw-polish.css' + vq;
+          l2.onload = onCssDone;
+          l2.onerror = onCssDone;
+          document.head.appendChild(l2);
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('hw-booting');
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Login / Guest Gate -->
+      <section id="login-gate" class="login-gate hidden" aria-label="Sign in to Thinrule">
+        <div class="login-card">
+          <div class="login-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg class="vp-brand-svg tr-anim-logo" viewBox="0 0 32 32" width="20" height="20" fill="none" aria-hidden="true">
+                <path class="k-guide" d="M6.6 1V31M1 6.6H31" stroke="#EF5347" stroke-width="0.9" stroke-dasharray="2 2"></path>
+                <rect class="k-bar-x" x="12.4" y="3" width="16.6" height="7.2" rx="2.3" fill="currentColor"></rect>
+                <rect class="k-bar-y" x="3" y="12.4" width="7.2" height="16.6" rx="2.3" fill="currentColor"></rect>
+                <rect class="k-piece k-top-a" x="12.4" y="3" width="7.2" height="7.2" rx="2.3" fill="currentColor"></rect>
+                <rect class="k-piece k-top-b" x="21.8" y="3" width="7.2" height="7.2" rx="2.3" fill="currentColor"></rect>
+                <rect class="k-piece k-left-a" x="3" y="12.4" width="7.2" height="7.2" rx="2.3" fill="currentColor"></rect>
+                <rect class="k-piece k-left-b" x="3" y="21.8" width="7.2" height="7.2" rx="2.3" fill="currentColor"></rect>
+                <rect class="k-piece k-mid" x="12.4" y="12.4" width="7.2" height="7.2" rx="2.3" fill="currentColor"></rect>
+                <rect class="k-piece k-tail" x="21.8" y="21.8" width="7.2" height="7.2" rx="2.3" fill="currentColor"></rect>
+                <rect class="k-red-sq" x="3" y="3" width="7.2" height="7.2" rx="2.2" fill="#EF5347"></rect>
+                <path class="k-red-dot" fill-rule="evenodd" d="M6.6 2.4A4.2 4.2 0 1 0 6.6 10.8A4.2 4.2 0 1 0 6.6 2.4ZM6.6 5.15A1.45 1.45 0 1 1 6.6 8.05A1.45 1.45 0 1 1 6.6 5.15Z" fill="#EF5347"></path>
+              </svg>
+            </span>
+            <span class="login-kicker">Thinrule</span>
+          </div>
+          <h1 class="login-title">Open your workspace</h1>
+          <p class="login-subtitle">
+            Tune your running UI. Compare the changes. Send the exact diff to your coding agent.
+          </p>
+          <div id="google-login-wrap" class="google-login-wrap hidden">
+            <a id="google-login-btn" class="btn btn-google btn-full" href="./api/auth/google/start">
+              Sign in with Google Workspace
+            </a>
+            <div class="login-divider"><span>or continue with board access</span></div>
+          </div>
+          <form id="login-form" class="login-form">
+            <label class="field-label" for="login-author">Your name</label>
+            <input id="login-author" class="text-input" type="text" placeholder="e.g. Alex or Reviewer" autocomplete="name" required />
+
+            <div id="login-password-wrap">
+              <label class="field-label" for="login-password">Board password</label>
+              <input id="login-password" class="text-input" type="password" placeholder="Enter password" autocomplete="current-password" required />
+            </div>
+
+            <div id="login-error" class="form-error hidden" role="alert"></div>
+            <button id="login-submit-btn" type="submit" class="btn btn-primary btn-full">Open board</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Authenticated Workspace (Level 1: Spatial 2D Map -> Level 2: Live Stage + Drawer + Utility Rail) -->
+      <div id="workspace-shell" class="workspace-shell hidden">
+        <div class="workspace-main-col">
+          <header id="topbar" class="topbar"></header>
+          <main id="workspace" class="workspace"></main>
+        </div>
+        <aside id="utility-rail" class="utility-rail" aria-label="Board utility rail"></aside>
+      </div>
+    </div>
+
+    <!-- Native <dialog closedby="any"> "Connect your agent" MCP Onboarding Modal -->
+    <dialog id="connect-dialog" class="vp-dialog" closedby="any" aria-labelledby="connect-dialog-title">
+      <div class="vp-dialog-head">
+        <div class="vp-dialog-title-wrap">
+          <h2 id="connect-dialog-title" class="vp-dialog-title">Connect your agent</h2>
+          <p class="vp-dialog-subtitle">Give your agent live access to pins, threads, UX states, and A/B variants via MCP.</p>
+        </div>
+        <button
+          type="button"
+          class="vp-dialog-close"
+          command="close"
+          commandfor="connect-dialog"
+          aria-label="Close Connect modal"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="vp-dialog-body">
+        <div class="vp-client-tabs" role="radiogroup" aria-label="Agent client">
+          <button type="button" class="vp-client-tab is-active" role="radio" aria-checked="true" data-mcp-client="claude">Claude Code</button>
+          <button type="button" class="vp-client-tab" role="radio" aria-checked="false" data-mcp-client="cursor">Cursor</button>
+          <button type="button" class="vp-client-tab" role="radio" aria-checked="false" data-mcp-client="codex">Codex</button>
+          <button type="button" class="vp-client-tab" role="radio" aria-checked="false" data-mcp-client="other">Other MCP</button>
+        </div>
+
+        <div class="vp-command-panel">
+          <div class="vp-code-box">
+            <div class="vp-code-scroll">
+              <code id="mcp-active-cmd">claude mcp add --transport http thinrule http://127.0.0.1:4195/mcp</code>
+            </div>
+          </div>
+          <span class="vp-primary-copy-wrap">
+            <button
+              type="button"
+              id="mcp-copy-primary"
+              class="btn btn-primary vp-copy-primary-btn"
+              command="--copy"
+              commandfor="mcp-active-cmd"
+              aria-label="Copy install command"
+              autofocus
+            >
+              <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span class="vp-copy-label-default">Copy command</span>
+              <span class="vp-copy-label-copied">Copied</span>
+              <span class="vp-copy-label-failed">Copy failed - select text above</span>
+            </button>
+            <span class="sr-only" role="status"></span>
+          </span>
+        </div>
+
+        <details class="vp-dialog-details">
+          <summary class="vp-details-summary">
+            <span>Starter prompts</span>
+            <svg class="vp-details-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+          <div class="vp-starter-list">
+            <div class="vp-starter-pill">
+              <span id="prompt-p0" class="vp-starter-text">Review all open pins on Thinrule and fix P0 visual issues</span>
+              <span class="copy-wrap">
+                <button
+                  type="button"
+                  class="copy-btn"
+                  command="--copy"
+                  commandfor="prompt-p0"
+                  aria-label="Copy starter prompt for open pins"
+                >
+                  <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+            <div class="vp-starter-pill">
+              <span id="prompt-ab" class="vp-starter-text">Build 2 live A/B header variants for the Billing screen</span>
+              <span class="copy-wrap">
+                <button
+                  type="button"
+                  class="copy-btn"
+                  command="--copy"
+                  commandfor="prompt-ab"
+                  aria-label="Copy starter prompt for Billing A/B variants"
+                >
+                  <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="vp-dialog-foot">
+        <span class="vp-oauth-badge hidden">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>OAuth 2.1 + MCP ready</span>
+        </span>
+        <button type="button" class="btn btn-ghost vp-manage-tokens-btn" data-open-mcp-tokens="1">
+          Personal tokens
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Native <dialog closedby="any"> Non-Destructive Core Showcase Modal (Free Edition) -->
+    <dialog id="core-showcase-dialog" class="vp-dialog tr-core-showcase-dialog" closedby="any" aria-labelledby="core-showcase-title"></dialog>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
