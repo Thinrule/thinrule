@@ -1,5 +1,7 @@
 # Thinrule Free
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-thinrule-thinrule-c3a5c127/badge.svg)](https://www.tensorblock.co/mcp/servers/github-thinrule-thinrule-c3a5c127)
+
 **Inspect your running web app on a visual 2D map, drop DOM-anchored pins, edit copy inline, run 4 deterministic layout/text checks, and hand off tasks to Claude Code, Cursor, or Codex over local MCP.**
 
 - **MIT Licensed** - 100% local, zero runtime dependencies, zero telemetry, zero account required.
